@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Local environment & Vercel
+.env
+.env.local
+.vercel/
+
+# Compiled Android binaries (kept locally & on GitHub Releases, not in Git)
+deploy/android-offline/*.apk
+*.apk
+*.aab
+
+# Android Gradle local caches
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/build/
+
+# Logs & OS & TypeScript cache
+*.log
+*.tsbuildinfo
+.DS_Store
+.vercel

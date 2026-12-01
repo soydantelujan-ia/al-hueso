@@ -1,0 +1,80 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'contexto/**'
+      - 'TODO.md'
+      - 'AGENTS.md'
+      - 'README.md'
+      - 'deploy/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build web assets & deck manifest
+        run: npm run build
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Generate Android launcher icons
+        run: npm run icons:build
+
+      - name: Build Android Debug APK (installable offline)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Copy APK to release output
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk al-hueso-offline.apk
+          ls -lh al-hueso-offline.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-hueso-offline-apk
+          path: al-hueso-offline.apk
+          retention-days: 90
+
+      - name: Publish APK to GitHub Release (latest-apk)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: Al hueso — Android APK Offline
+          body: |
+            Instalador **Al hueso (Debate sin vueltas)** para Android.
+            - Funciona **100% offline** con los 4 mazos (134 cartas) incluidos.
+            - Sincroniza automáticamente nuevos mazos y preguntas cuando detecta conexión a internet.
+          files: al-hueso-offline.apk
+          prerelease: false
+          make_latest: true

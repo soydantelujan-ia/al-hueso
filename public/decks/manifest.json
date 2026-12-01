@@ -1,0 +1,713 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.0.0",
+  "updatedAt": "2026-12-01T15:50:00Z",
+  "releaseNotes": "Edición inicial oficial: 4 mazos curados con 134 preguntas en tono rioplatense.",
+  "contentHash": "786770df9de2",
+  "decks": [
+    {
+      "id": "clasico",
+      "name": "Mazo Clásico",
+      "description": "Dilemas cotidianos, filosofía de mesa y preguntas para conocer cómo piensa cada uno.",
+      "icon": "🧠",
+      "color": "sage",
+      "order": 1
+    },
+    {
+      "id": "amor",
+      "name": "Expansión Amor",
+      "description": "Vínculos, celos, convivencia, ex y acuerdos de pareja sin filtro.",
+      "icon": "❤️",
+      "color": "coral",
+      "order": 2
+    },
+    {
+      "id": "amigos",
+      "name": "Expansión Amigos",
+      "description": "Códigos de grupo, plata, lealtad, envidia y límites en la amistad.",
+      "icon": "🤝",
+      "color": "sky",
+      "order": 3
+    },
+    {
+      "id": "picante",
+      "name": "Expansión Picante",
+      "description": "Deseo, chamuyo, morbo, encuentros casuales y verdades incómodas.",
+      "icon": "🔥",
+      "color": "terracotta",
+      "order": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "clasico-01",
+      "deckId": "clasico",
+      "text": "Es mejor pedir perdón que pedir permiso en casi cualquier situación."
+    },
+    {
+      "id": "clasico-02",
+      "deckId": "clasico",
+      "text": "Las redes sociales hicieron que estemos más conectados pero más solos."
+    },
+    {
+      "id": "clasico-03",
+      "deckId": "clasico",
+      "text": "La nostalgia nos engaña y hace que recordemos cosas peores como si hubieran sido mejores."
+    },
+    {
+      "id": "clasico-04",
+      "deckId": "clasico",
+      "text": "Tener demasiadas opciones para elegir te hace menos feliz que tener pocas."
+    },
+    {
+      "id": "clasico-05",
+      "deckId": "clasico",
+      "text": "Decir \"una mentira piadosa\" para no lastimar a alguien es egoísmo disfrazado de empatía."
+    },
+    {
+      "id": "clasico-06",
+      "deckId": "clasico",
+      "text": "El talento natural importa más que el esfuerzo constante para destacar en algo."
+    },
+    {
+      "id": "clasico-07",
+      "deckId": "clasico",
+      "text": "Madurar es aceptar que no vas a cumplir todos los sueños que tenías a los 20."
+    },
+    {
+      "id": "clasico-08",
+      "deckId": "clasico",
+      "text": "En una discusión, ceder primero es señal de inteligencia, no de debilidad."
+    },
+    {
+      "id": "clasico-09",
+      "deckId": "clasico",
+      "text": "Viajar solo enseña más sobre vos que viajar acompañado."
+    },
+    {
+      "id": "clasico-10",
+      "deckId": "clasico",
+      "text": "La suerte pesa más que el mérito en el éxito de la mayoría de las personas."
+    },
+    {
+      "id": "clasico-11",
+      "deckId": "clasico",
+      "text": "La primera impresión casi nunca falla: tu instinto suele tener razón."
+    },
+    {
+      "id": "clasico-12",
+      "deckId": "clasico",
+      "text": "Es más difícil perdonar una traición chica repetida que un error grande por única vez."
+    },
+    {
+      "id": "clasico-13",
+      "deckId": "clasico",
+      "text": "El dinero no da la felicidad, pero la falta de plata te quita demasiada paz."
+    },
+    {
+      "id": "clasico-14",
+      "deckId": "clasico",
+      "text": "Vivir el presente a full es irresponsable si descuidás tu futuro."
+    },
+    {
+      "id": "clasico-15",
+      "deckId": "clasico",
+      "text": "Tener un plan B te hace menos comprometido con el plan A."
+    },
+    {
+      "id": "clasico-16",
+      "deckId": "clasico",
+      "text": "La honestidad brutal sin filtro suele ser más crueldad que sinceridad."
+    },
+    {
+      "id": "clasico-17",
+      "deckId": "clasico",
+      "text": "Cambiar de opinión cuando te muestran buenos argumentos es un orgullo, no una derrota."
+    },
+    {
+      "id": "clasico-18",
+      "deckId": "clasico",
+      "text": "La comodidad es el enemigo silencioso del crecimiento personal."
+    },
+    {
+      "id": "clasico-19",
+      "deckId": "clasico",
+      "text": "Si pudieras borrar un recuerdo doloroso de tu vida a cambio de perder también una enseñanza importante, lo aceptarías."
+    },
+    {
+      "id": "clasico-20",
+      "deckId": "clasico",
+      "text": "La mayoría de las personas no buscan la verdad, buscan confirmar lo que ya creen."
+    },
+    {
+      "id": "clasico-21",
+      "deckId": "clasico",
+      "text": "Tener un propósito claro te da más paz que ser feliz todo el tiempo."
+    },
+    {
+      "id": "clasico-22",
+      "deckId": "clasico",
+      "text": "El libre albedrío es en gran parte una ilusión: decidimos condicionados por nuestra historia y entorno."
+    },
+    {
+      "id": "clasico-23",
+      "deckId": "clasico",
+      "text": "Conocer realmente a alguien lleva años; lo que conocemos al principio es solo una versión editada."
+    },
+    {
+      "id": "clasico-24",
+      "deckId": "clasico",
+      "text": "El dolor inevitable es lo que le da profundidad a la vida, no algo para evitar a toda costa."
+    },
+    {
+      "id": "clasico-25",
+      "deckId": "clasico",
+      "text": "La moral de cada persona cambia según lo que tenga en juego en ese momento."
+    },
+    {
+      "id": "clasico-26",
+      "deckId": "clasico",
+      "text": "Es más importante ser fiel a tus propios valores que encajar con lo que espera tu entorno."
+    },
+    {
+      "id": "clasico-27",
+      "deckId": "clasico",
+      "text": "La soledad elegida te ordena la cabeza; la soledad impuesta te pasa factura."
+    },
+    {
+      "id": "clasico-28",
+      "deckId": "clasico",
+      "text": "El pasado no se puede cambiar, pero el significado que le das hoy sí."
+    },
+    {
+      "id": "clasico-29",
+      "deckId": "clasico",
+      "text": "La culpa a veces sirve para crecer y otras veces es solo una condena inútil."
+    },
+    {
+      "id": "clasico-30",
+      "deckId": "clasico",
+      "text": "La identidad no es algo fijo que descubrís, es algo que vas armando con tus decisiones."
+    },
+    {
+      "id": "clasico-31",
+      "deckId": "clasico",
+      "text": "Perdonar a alguien que no te pidió perdón es más por tu propia paz que por el otro."
+    },
+    {
+      "id": "clasico-32",
+      "deckId": "clasico",
+      "text": "La ambición sin límites te hace perder cosas que después no recuperás."
+    },
+    {
+      "id": "clasico-33",
+      "deckId": "clasico",
+      "text": "Lo que más juzgás en los demás suele tocar una fibra tuya o algo que no te permitís."
+    },
+    {
+      "id": "clasico-34",
+      "deckId": "clasico",
+      "text": "La gratitud cambia la mirada, pero no resuelve los problemas reales."
+    },
+    {
+      "id": "clasico-35",
+      "deckId": "clasico",
+      "text": "Vivir buscando sentido a todo puede amargarte; a veces la vida simplemente es."
+    },
+    {
+      "id": "clasico-36",
+      "deckId": "clasico",
+      "text": "La coherencia total es imposible: todos tenemos contradicciones que sostenemos como podemos."
+    },
+    {
+      "id": "clasico-37",
+      "deckId": "clasico",
+      "text": "El miedo al ridículo frena más proyectos y vínculos que la falta de capacidad."
+    },
+    {
+      "id": "clasico-38",
+      "deckId": "clasico",
+      "text": "Al final, lo que queda de una persona es cómo trató a los demás cuando no tenía nada que ganar."
+    },
+    {
+      "id": "amor-01",
+      "deckId": "amor",
+      "text": "Revisar el celular de tu pareja sin permiso se justifica si tenés una sospecha muy fuerte."
+    },
+    {
+      "id": "amor-02",
+      "deckId": "amor",
+      "text": "El amor solo no alcanza para sostener una relación a largo plazo."
+    },
+    {
+      "id": "amor-03",
+      "deckId": "amor",
+      "text": "Los \"ex\" deberían quedar bloqueados o fuera de contacto para siempre cuando empezás algo nuevo."
+    },
+    {
+      "id": "amor-04",
+      "deckId": "amor",
+      "text": "Tener espacios y planes totalmente separados fortalece la pareja."
+    },
+    {
+      "id": "amor-05",
+      "deckId": "amor",
+      "text": "Es más grave una infidelidad emocional (enamorarse o intimar por chat) que un beso o algo físico casual."
+    },
+    {
+      "id": "amor-06",
+      "deckId": "amor",
+      "text": "La convivencia mata el romance si no se cuida a propósito."
+    },
+    {
+      "id": "amor-07",
+      "deckId": "amor",
+      "text": "Decir \"te amo\" rápido puede arruinar algo que venía bien."
+    },
+    {
+      "id": "amor-08",
+      "deckId": "amor",
+      "text": "Perdonar una infidelidad una vez es válido; perdonarla dos veces es falta de amor propio."
+    },
+    {
+      "id": "amor-09",
+      "deckId": "amor",
+      "text": "Los celos, en dosis chicas, son una muestra de que te importa el otro."
+    },
+    {
+      "id": "amor-10",
+      "deckId": "amor",
+      "text": "Las parejas que discuten seguido son más sanas que las que \"nunca pelean\"."
+    },
+    {
+      "id": "amor-11",
+      "deckId": "amor",
+      "text": "Tener un proyecto común (viaje, casa, negocio) es indispensable para proyectar futuro."
+    },
+    {
+      "id": "amor-12",
+      "deckId": "amor",
+      "text": "Mostrar demasiado la relación en redes sociales suele ser señal de inseguridad."
+    },
+    {
+      "id": "amor-13",
+      "deckId": "amor",
+      "text": "En una pareja, uno siempre ama un poco más que el otro."
+    },
+    {
+      "id": "amor-14",
+      "deckId": "amor",
+      "text": "Las segundas oportunidades con un ex casi nunca salen bien."
+    },
+    {
+      "id": "amor-15",
+      "deckId": "amor",
+      "text": "La química sexual puede sostener una relación aunque no haya tanta compatibilidad diaria."
+    },
+    {
+      "id": "amor-16",
+      "deckId": "amor",
+      "text": "Guardar secretos \"para no preocupar\" a tu pareja es una forma de mentir."
+    },
+    {
+      "id": "amor-17",
+      "deckId": "amor",
+      "text": "El lenguaje del amor se puede aprender y adaptar por el otro."
+    },
+    {
+      "id": "amor-18",
+      "deckId": "amor",
+      "text": "Terminar una relación por mensaje o a distancia es cobarde en casi todos los casos."
+    },
+    {
+      "id": "amor-19",
+      "deckId": "amor",
+      "text": "La rutina es inevitable en cualquier vínculo largo; lo que importa es cómo la llevás."
+    },
+    {
+      "id": "amor-20",
+      "deckId": "amor",
+      "text": "Hacer sacrificios grandes por amor a veces genera resentimiento oculto."
+    },
+    {
+      "id": "amor-21",
+      "deckId": "amor",
+      "text": "La confianza se recupera igual que antes después de romperse."
+    },
+    {
+      "id": "amor-22",
+      "deckId": "amor",
+      "text": "Estar solo un buen tiempo es necesario antes de armar una relación sana."
+    },
+    {
+      "id": "amor-23",
+      "deckId": "amor",
+      "text": "En una pareja larga, el cariño a veces pesa más que el deseo, y fingir que es lo mismo es un autoengaño."
+    },
+    {
+      "id": "amor-24",
+      "deckId": "amor",
+      "text": "Seguir en pareja cuando ya no sentís atracción física, solo porque la querés mucho, es un error."
+    },
+    {
+      "id": "amor-25",
+      "deckId": "amor",
+      "text": "Una infidelidad no siempre rompe la pareja: a veces solo deja al descubierto que la relación ya estaba terminada."
+    },
+    {
+      "id": "amor-26",
+      "deckId": "amor",
+      "text": "Exigir transparencia absoluta en todo es una forma de control disfrazada de confianza."
+    },
+    {
+      "id": "amor-27",
+      "deckId": "amor",
+      "text": "Muchas parejas siguen juntas más por costumbre y miedo a empezar de cero que por amor."
+    },
+    {
+      "id": "amor-28",
+      "deckId": "amor",
+      "text": "Amar a alguien también implica aceptar que en algún momento podés dejar de ser su prioridad."
+    },
+    {
+      "id": "amor-29",
+      "deckId": "amor",
+      "text": "La monogamia funciona mejor cuando se negocia y se habla, no cuando se da por sentada."
+    },
+    {
+      "id": "amor-30",
+      "deckId": "amor",
+      "text": "Si necesitás que tu pareja cambie rasgos centrales de su forma de ser para ser feliz, ahí no es."
+    },
+    {
+      "id": "amor-31",
+      "deckId": "amor",
+      "text": "El perdón sin cambio real de conducta es solo repetir la misma historia con otro capítulo."
+    },
+    {
+      "id": "amor-32",
+      "deckId": "amor",
+      "text": "A veces el final de una pareja no tiene malos ni buenos: simplemente se terminaron las ganas."
+    },
+    {
+      "id": "amigos-01",
+      "deckId": "amigos",
+      "text": "Un amigo de verdad tiene que decirte las cosas en la cara aunque duelan, no lo que querés escuchar."
+    },
+    {
+      "id": "amigos-02",
+      "deckId": "amigos",
+      "text": "La amistad a distancia se enfría inevitablemente si no hay encuentros presenciales."
+    },
+    {
+      "id": "amigos-03",
+      "deckId": "amigos",
+      "text": "Prestar plata a un amigo es casi siempre perder la plata o perder al amigo."
+    },
+    {
+      "id": "amigos-04",
+      "deckId": "amigos",
+      "text": "Está bien tener \"amigos para distintos planes\" y no mezclar todos los grupos."
+    },
+    {
+      "id": "amigos-05",
+      "deckId": "amigos",
+      "text": "Si un amigo está en pareja y desaparece del mapa, hay que entenderlo y no reprochárselo."
+    },
+    {
+      "id": "amigos-06",
+      "deckId": "amigos",
+      "text": "Las bromas pesadas o cargadas forman parte del afecto en una amistad cercana."
+    },
+    {
+      "id": "amigos-07",
+      "deckId": "amigos",
+      "text": "Defender a un amigo a muerte aunque se haya equivocado es parte del código."
+    },
+    {
+      "id": "amigos-08",
+      "deckId": "amigos",
+      "text": "La amistad real se mide en las malas, no en las juntadas fáciles."
+    },
+    {
+      "id": "amigos-09",
+      "deckId": "amigos",
+      "text": "Tener un amigo muy exitoso o con mucha más plata genera distancia tarde o temprano."
+    },
+    {
+      "id": "amigos-10",
+      "deckId": "amigos",
+      "text": "No contestar mensajes durante días es normal hoy en día y no significa falta de cariño."
+    },
+    {
+      "id": "amigos-11",
+      "deckId": "amigos",
+      "text": "Contar intimidades de un amigo a tu pareja está mal aunque haya confianza absoluta."
+    },
+    {
+      "id": "amigos-12",
+      "deckId": "amigos",
+      "text": "Las amistades de la infancia o adolescencia están sobrevaloradas frente a las que hacés de grande."
+    },
+    {
+      "id": "amigos-13",
+      "deckId": "amigos",
+      "text": "Un amigo que nunca toma la iniciativa para vernos en realidad no prioriza tanto el vínculo."
+    },
+    {
+      "id": "amigos-14",
+      "deckId": "amigos",
+      "text": "Decir \"la próxima la hacemos en mi casa\" y colgar es parte del folclore de las juntadas."
+    },
+    {
+      "id": "amigos-15",
+      "deckId": "amigos",
+      "text": "Si a tu grupo cercano no le cae bien tu nueva pareja, tenés que prestarles atención."
+    },
+    {
+      "id": "amigos-16",
+      "deckId": "amigos",
+      "text": "En un grupo de amigos, siempre hay alguien que hace de \"mediador\" y alguien que arma lío."
+    },
+    {
+      "id": "amigos-17",
+      "deckId": "amigos",
+      "text": "Perdonar que te dejen colgado a último momento es parte de entender la vida adulta."
+    },
+    {
+      "id": "amigos-18",
+      "deckId": "amigos",
+      "text": "Los amigos tienen derecho a cambiar de valores y no tenés obligación de bancarlos en todo."
+    },
+    {
+      "id": "amigos-19",
+      "deckId": "amigos",
+      "text": "Hacer negocios o laburar con amigos es una receta para el quilombo."
+    },
+    {
+      "id": "amigos-20",
+      "deckId": "amigos",
+      "text": "La sinceridad entre amigos tiene un límite cuando se trata de opinar sobre el cuerpo o la vida amorosa del otro."
+    },
+    {
+      "id": "amigos-21",
+      "deckId": "amigos",
+      "text": "Una buena charla de madrugada vale más que diez salidas a lugares caros."
+    },
+    {
+      "id": "amigos-22",
+      "deckId": "amigos",
+      "text": "En casi todo grupo de amigos hay alguien que queda relegado o que no entra igual que los demás en las decisiones."
+    },
+    {
+      "id": "amigos-23",
+      "deckId": "amigos",
+      "text": "La envidia entre amigos existe mucho más de lo que se admite, sobre todo cuando a uno le va muy bien."
+    },
+    {
+      "id": "amigos-24",
+      "deckId": "amigos",
+      "text": "Si un amigo te falla en un momento clave y después actúa como si nada, sostener el vínculo es falta de límites."
+    },
+    {
+      "id": "amigos-25",
+      "deckId": "amigos",
+      "text": "No todos los amigos de toda la vida merecen seguir estando hoy: el tiempo acomoda y también separa."
+    },
+    {
+      "id": "amigos-26",
+      "deckId": "amigos",
+      "text": "A veces se banca más a un amigo por costumbre o historia compartida que por afinidad real hoy."
+    },
+    {
+      "id": "amigos-27",
+      "deckId": "amigos",
+      "text": "Hablar a espaldas de un amigo —aunque sea \"con buena intención\"— ya cruza una línea."
+    },
+    {
+      "id": "amigos-28",
+      "deckId": "amigos",
+      "text": "Cuando un amigo entra en una relación tóxica y no escucha a nadie, insistir de más solo te desgasta sin sentido."
+    },
+    {
+      "id": "amigos-29",
+      "deckId": "amigos",
+      "text": "La amistad también tiene jerarquías: no todos ocupan el mismo lugar aunque digan que \"somos todos iguales\"."
+    },
+    {
+      "id": "amigos-30",
+      "deckId": "amigos",
+      "text": "Perdonar una traición de un amigo cuesta más que perdonar una pelea a los gritos."
+    },
+    {
+      "id": "amigos-31",
+      "deckId": "amigos",
+      "text": "A veces el silencio o el alejamiento gradual es más honesto que una discusión que no lleva a nada."
+    },
+    {
+      "id": "amigos-32",
+      "deckId": "amigos",
+      "text": "Se puede pasar de ser muy buenos amigos a ser pareja sin que se pierda la amistad en el intento."
+    },
+    {
+      "id": "picante-01",
+      "deckId": "picante",
+      "text": "Si te gusta alguien que está en pareja, avanzar igual está mal aunque la relación de esa persona ya esté floja."
+    },
+    {
+      "id": "picante-02",
+      "deckId": "picante",
+      "text": "La atracción física pesa muchísimo más al principio de lo que la gente admite."
+    },
+    {
+      "id": "picante-03",
+      "deckId": "picante",
+      "text": "Tener \"ganado\" o charlar con varias personas a la vez mientras no hay exclusividad es totalmente válido."
+    },
+    {
+      "id": "picante-04",
+      "deckId": "picante",
+      "text": "El sexo sin vínculo emocional es más divertido pero más vacío a la larga."
+    },
+    {
+      "id": "picante-05",
+      "deckId": "picante",
+      "text": "Mentir sobre con cuántas personas estuviste es más común de lo que se admite en la mesa."
+    },
+    {
+      "id": "picante-06",
+      "deckId": "picante",
+      "text": "La tensión sexual no resuelta con alguien cercano arruina la buena onda."
+    },
+    {
+      "id": "picante-07",
+      "deckId": "picante",
+      "text": "Es más picante y tentador lo prohibido o difícil que lo que tenés servido en bandeja."
+    },
+    {
+      "id": "picante-08",
+      "deckId": "picante",
+      "text": "Un \"touch and go\" o algo casual se arruina cuando uno empieza a exigir explicaciones."
+    },
+    {
+      "id": "picante-09",
+      "deckId": "picante",
+      "text": "La fantasía casi siempre supera a la realidad cuando por fin se concreta."
+    },
+    {
+      "id": "picante-10",
+      "deckId": "picante",
+      "text": "Coquetear un poco para subir el ego no es engaño si no pasa a mayores."
+    },
+    {
+      "id": "picante-11",
+      "deckId": "picante",
+      "text": "La diferencia de experiencia o de \"kilometraje\" en la cama se nota y a veces incomoda."
+    },
+    {
+      "id": "picante-12",
+      "deckId": "picante",
+      "text": "Mandar o pedir fotos hot arriesga demasiado la confianza a cambio de un momento."
+    },
+    {
+      "id": "picante-13",
+      "deckId": "picante",
+      "text": "En una juntada, el que se hace el santo o el desentendido suele ser el más picante."
+    },
+    {
+      "id": "picante-14",
+      "deckId": "picante",
+      "text": "La atracción hacia alguien que te cae mal o te genera rechazo es real."
+    },
+    {
+      "id": "picante-15",
+      "deckId": "picante",
+      "text": "Poner reglas claras desde el minuto uno mata la espontaneidad de los encuentros."
+    },
+    {
+      "id": "picante-16",
+      "deckId": "picante",
+      "text": "Decir \"no pasa nada, es solo un amigo/a\" suele ser la frase previa a que pase algo."
+    },
+    {
+      "id": "picante-17",
+      "deckId": "picante",
+      "text": "La monogamia estricta es antinatural pero es una elección consciente que vale la pena."
+    },
+    {
+      "id": "picante-18",
+      "deckId": "picante",
+      "text": "El deseo se apaga más rápido por falta de misterio que por falta de tiempo."
+    },
+    {
+      "id": "picante-19",
+      "deckId": "picante",
+      "text": "Hablar sin filtro de sexo y deseo en grupo genera más cercanía que vergüenza."
+    },
+    {
+      "id": "picante-20",
+      "deckId": "picante",
+      "text": "A veces uno no quiere a la persona, quiere la validación de que esa persona lo elija."
+    },
+    {
+      "id": "picante-21",
+      "deckId": "picante",
+      "text": "El límite entre el piropo, el chamuyo y el desubique depende muchísimo de quién lo diga."
+    },
+    {
+      "id": "picante-22",
+      "deckId": "picante",
+      "text": "Volver con alguien solo por el sexo es caer en una trampa conocida."
+    },
+    {
+      "id": "picante-23",
+      "deckId": "picante",
+      "text": "La mayoría fantasea con alguien fuera de su vínculo mucho antes de que pase algo concreto."
+    },
+    {
+      "id": "picante-24",
+      "deckId": "picante",
+      "text": "La diferencia entre \"divertirse sin compromiso\" y \"lastimar a alguien\" es más fina de lo que parece."
+    },
+    {
+      "id": "picante-25",
+      "deckId": "picante",
+      "text": "Si tenés que ocultar un chat o borrar mensajes para evitar quilombo, ya sabés que estás cruzando un límite."
+    },
+    {
+      "id": "picante-26",
+      "deckId": "picante",
+      "text": "A veces lo que calienta no es la otra persona, sino el morbo de hacer algo que no deberías."
+    },
+    {
+      "id": "picante-27",
+      "deckId": "picante",
+      "text": "El sexo bueno no garantiza buena conexión, pero el sexo malo puede matar una historia que pintaba bárbaro."
+    },
+    {
+      "id": "picante-28",
+      "deckId": "picante",
+      "text": "Decir \"yo no busco nada serio\" a veces es la excusa perfecta para no hacerse cargo de lo que generás."
+    },
+    {
+      "id": "picante-29",
+      "deckId": "picante",
+      "text": "En el deseo hay mucho ego: gusta gustar, gusta que te busquen y gusta tener opciones."
+    },
+    {
+      "id": "picante-30",
+      "deckId": "picante",
+      "text": "Lo prohibido pierde gran parte de su encanto cuando deja de ser prohibido."
+    },
+    {
+      "id": "picante-31",
+      "deckId": "picante",
+      "text": "Mentir u omitir detalles íntimos para quedar mejor parado pasa más seguido de lo que se dice en voz alta."
+    },
+    {
+      "id": "picante-32",
+      "deckId": "picante",
+      "text": "La línea entre \"buena onda\", \"chamuyo\" y \"falta de respeto\" depende del interés de cada uno."
+    }
+  ]
+}
