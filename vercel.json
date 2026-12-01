@@ -22,7 +22,11 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|decks/|assets/|icons/|sw\\.js|manifest\\.webmanifest|icon\\.svg).*)",
+      "source": "/descargar-apk",
+      "destination": "/api/download-apk"
+    },
+    {
+      "source": "/((?!api/|decks/|assets/|icons/|descargar-apk|sw\\.js|manifest\\.webmanifest|icon\\.svg).*)",
       "destination": "/index.html"
     }
   ]

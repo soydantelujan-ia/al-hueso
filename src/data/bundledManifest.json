@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.0.0",
-  "updatedAt": "2026-12-01T15:50:00Z",
-  "releaseNotes": "Edición inicial oficial: 4 mazos curados con 134 preguntas en tono rioplatense.",
-  "contentHash": "786770df9de2",
+  "contentVersion": "1.1.0",
+  "updatedAt": "2026-12-01T19:24:00Z",
+  "releaseNotes": "5 categorías nuevas (+80 preguntas inéditas): Laburo y Plata, Culturas y Viajes, Era Digital e IA, Familia y Vida Adulta y Dilemas Morales (214 cartas totales).",
+  "contentHash": "bd92768513c0",
   "decks": [
     {
       "id": "clasico",
@@ -36,6 +36,46 @@
       "icon": "🔥",
       "color": "terracotta",
       "order": 4
+    },
+    {
+      "id": "laburo-y-plata",
+      "name": "Laburo y Plata",
+      "description": "Sueldos, trabajo remoto, propinas, emprender y códigos con la plata.",
+      "icon": "💼",
+      "color": "amber",
+      "order": 5
+    },
+    {
+      "id": "culturas-y-viajes",
+      "name": "Culturas y Viajes",
+      "description": "Costumbres del mundo, choque cultural, turismo y forma de viajar.",
+      "icon": "🌍",
+      "color": "sky",
+      "order": 6
+    },
+    {
+      "id": "era-digital",
+      "name": "Era Digital e IA",
+      "description": "Audios eternos, inteligencia artificial, redes sociales y códigos de WhatsApp.",
+      "icon": "📱",
+      "color": "lavender",
+      "order": 7
+    },
+    {
+      "id": "familia-y-adultez",
+      "name": "Familia y Vida Adulta",
+      "description": "Límites familiares, crianza, mascotas, convivencia y la realidad de crecer.",
+      "icon": "🧬",
+      "color": "terracotta",
+      "order": 8
+    },
+    {
+      "id": "dilemas-morales",
+      "name": "Dilemas Morales",
+      "description": "Zona gris, ética cotidiana, venganza, arte vs artista y verdades incómodas.",
+      "icon": "⚖️",
+      "color": "sage",
+      "order": 9
     }
   ],
   "cards": [
@@ -708,6 +748,406 @@
       "id": "picante-32",
       "deckId": "picante",
       "text": "La línea entre \"buena onda\", \"chamuyo\" y \"falta de respeto\" depende del interés de cada uno."
+    },
+    {
+      "id": "laburo-01",
+      "deckId": "laburo-y-plata",
+      "text": "Hablar abiertamente de cuánto gana cada uno debería ser completamente normal en cualquier grupo."
+    },
+    {
+      "id": "laburo-02",
+      "deckId": "laburo-y-plata",
+      "text": "El trabajo 100% remoto vuelve más cómoda a la gente, pero destruye el sentido de equipo y el aprendizaje rápido."
+    },
+    {
+      "id": "laburo-03",
+      "deckId": "laburo-y-plata",
+      "text": "Dejar propina fija aunque el servicio haya sido malo perpetúa un sistema injusto."
+    },
+    {
+      "id": "laburo-04",
+      "deckId": "laburo-y-plata",
+      "text": "Un título universitario hoy pesa mucho menos que saber venderse y tener contactos."
+    },
+    {
+      "id": "laburo-05",
+      "deckId": "laburo-y-plata",
+      "text": "Si te ofrecen un trabajo que paga el doble pero te arruina los domingos, conviene agarrarlo un par de años igual."
+    },
+    {
+      "id": "laburo-06",
+      "deckId": "laburo-y-plata",
+      "text": "Quedarse fuera de horario \"para ponerse la camiseta\" sin pago extra no es compromiso: es regalar tu tiempo."
+    },
+    {
+      "id": "laburo-07",
+      "deckId": "laburo-y-plata",
+      "text": "Si heredás una fortuna sin haberla trabajado, no tenés autoridad para dar consejos sobre el esfuerzo."
+    },
+    {
+      "id": "laburo-08",
+      "deckId": "laburo-y-plata",
+      "text": "Emprender está demasiado romantizado: para la mayoría es mucho más sano un buen sueldo fijo y apagar la compu a las 18."
+    },
+    {
+      "id": "laburo-09",
+      "deckId": "laburo-y-plata",
+      "text": "Pedir descuento a un emprendedor chico está mal, pero hacérselo a una cadena gigante es totalmente válido."
+    },
+    {
+      "id": "laburo-10",
+      "deckId": "laburo-y-plata",
+      "text": "Dividir la cuenta en partes iguales cuando uno pidió entrada, vino y postre y otro solo agua es un robo socialmente aceptado."
+    },
+    {
+      "id": "laburo-11",
+      "deckId": "laburo-y-plata",
+      "text": "Nadie debería tener que dar explicaciones médicas ni excusas para pedirse un día de descanso mental."
+    },
+    {
+      "id": "laburo-12",
+      "deckId": "laburo-y-plata",
+      "text": "Cambiar de trabajo cada dos años hoy es más inteligente que hacer carrera veinte años en la misma empresa."
+    },
+    {
+      "id": "laburo-13",
+      "deckId": "laburo-y-plata",
+      "text": "Si una tienda online gigante publica por error un precio ridículamente bajo, aprovecharlo está perfecto."
+    },
+    {
+      "id": "laburo-14",
+      "deckId": "laburo-y-plata",
+      "text": "Ahorrar privándote de disfrutar en tus 20 y 30 es una apuesta demasiado arriesgada para un futuro que no tenés asegurado."
+    },
+    {
+      "id": "laburo-15",
+      "deckId": "laburo-y-plata",
+      "text": "Un jefe puede ser buena onda, pero nunca puede ser realmente tu amigo mientras tenga el poder de echarte."
+    },
+    {
+      "id": "laburo-16",
+      "deckId": "laburo-y-plata",
+      "text": "En un viaje o salida grupal, el que organiza todo debería decidir sin que el resto tenga derecho a quejarse después."
+    },
+    {
+      "id": "cultura-01",
+      "deckId": "culturas-y-viajes",
+      "text": "Viajar en un grupo de más de cuatro personas termina siendo más estrés logístico que vacaciones."
+    },
+    {
+      "id": "cultura-02",
+      "deckId": "culturas-y-viajes",
+      "text": "Irse a un crucero o all-inclusive no es viajar: es mudarse una semana a un shopping con pileta."
+    },
+    {
+      "id": "cultura-03",
+      "deckId": "culturas-y-viajes",
+      "text": "La obsesión de Japón y Europa del norte por las reglas y la puntualidad hace la vida más ordenada, pero mucho más fría que en Latinoamérica."
+    },
+    {
+      "id": "cultura-04",
+      "deckId": "culturas-y-viajes",
+      "text": "Emigrar a un país del primer mundo mejora tu economía, pero casi siempre se paga con una soledad difícil de llenar."
+    },
+    {
+      "id": "cultura-05",
+      "deckId": "culturas-y-viajes",
+      "text": "Sacarse cincuenta fotos frente a un monumento famoso arruina la experiencia de simplemente sentarse a vivir el lugar."
+    },
+    {
+      "id": "cultura-06",
+      "deckId": "culturas-y-viajes",
+      "text": "Viajar dentro de tu propio país vale tanto como ir al exterior: mucha gente conoce Europa pero no conoce su propia tierra."
+    },
+    {
+      "id": "cultura-07",
+      "deckId": "culturas-y-viajes",
+      "text": "Si viajás a otro país y te negás a probar la comida local para terminar en una cadena de hamburguesas, desperdiciaste medio viaje."
+    },
+    {
+      "id": "cultura-08",
+      "deckId": "culturas-y-viajes",
+      "text": "La costumbre japonesa de no hablar por teléfono ni poner audio sin auriculares en el transporte público debería ser ley en todo el mundo."
+    },
+    {
+      "id": "cultura-09",
+      "deckId": "culturas-y-viajes",
+      "text": "Caer de visita a la casa de alguien sin avisar hoy es una invasión, aunque en la cultura de antes se viera como algo cariñoso."
+    },
+    {
+      "id": "cultura-10",
+      "deckId": "culturas-y-viajes",
+      "text": "La sobremesa larga sin mirar el reloj es uno de los mayores lujos culturales que las sociedades hiperproductivas perdieron."
+    },
+    {
+      "id": "cultura-11",
+      "deckId": "culturas-y-viajes",
+      "text": "Aprender un segundo idioma a fondo te cambia literalmente la personalidad cuando lo hablás."
+    },
+    {
+      "id": "cultura-12",
+      "deckId": "culturas-y-viajes",
+      "text": "Quedarse a vivir toda la vida en el mismo barrio donde naciste limita demasiado tu forma de ver el mundo."
+    },
+    {
+      "id": "cultura-13",
+      "deckId": "culturas-y-viajes",
+      "text": "Si un turista se enoja en otro país porque no le hablan en su idioma, el problema siempre es del turista."
+    },
+    {
+      "id": "cultura-14",
+      "deckId": "culturas-y-viajes",
+      "text": "Mucha gente gasta fortunas en viajar lejos para escapar de problemas que igual se lleva adentro de la valija."
+    },
+    {
+      "id": "cultura-15",
+      "deckId": "culturas-y-viajes",
+      "text": "Ir solo a comer a un restaurante o solo al cine debería disfrutarse sin ni un gramo de incomodidad."
+    },
+    {
+      "id": "cultura-16",
+      "deckId": "culturas-y-viajes",
+      "text": "Sostener tradiciones familiares solo por obligación arruina las fiestas; si no se disfrutan, hay que cambiarlas."
+    },
+    {
+      "id": "digital-01",
+      "deckId": "era-digital",
+      "text": "Mandar un audio de WhatsApp de más de dos minutos sin avisar es una falta de respeto al tiempo ajeno."
+    },
+    {
+      "id": "digital-02",
+      "deckId": "era-digital",
+      "text": "Dejar el celular boca arriba sobre la mesa durante una cena arruina la charla aunque nadie lo agarre."
+    },
+    {
+      "id": "digital-03",
+      "deckId": "era-digital",
+      "text": "El arte o la música creados con inteligencia artificial pueden emocionar igual que una obra humana, y rechazarlos es puro prejuicio."
+    },
+    {
+      "id": "digital-04",
+      "deckId": "era-digital",
+      "text": "Subir fotos y videos de hijos chicos a redes públicas debería estar prohibido porque ellos no pueden dar su consentimiento."
+    },
+    {
+      "id": "digital-05",
+      "deckId": "era-digital",
+      "text": "Desactivar el doble tilde azul y la última conexión es salud mental, no señal de que tenés algo que ocultar."
+    },
+    {
+      "id": "digital-06",
+      "deckId": "era-digital",
+      "text": "La cultura de la cancelación en redes busca más morbo y castigo rápido que justicia real."
+    },
+    {
+      "id": "digital-07",
+      "deckId": "era-digital",
+      "text": "Las plataformas de streaming arruinaron la magia de esperar un capítulo por semana y comentarlo al día siguiente."
+    },
+    {
+      "id": "digital-08",
+      "deckId": "era-digital",
+      "text": "Filmar a un desconocido pasando un papelón para subirlo a TikTok te convierte en peor persona que el protagonista del video."
+    },
+    {
+      "id": "digital-09",
+      "deckId": "era-digital",
+      "text": "La inteligencia artificial nos está volviendo más vagos para pensar, igual que el GPS nos hizo perder el sentido de orientación."
+    },
+    {
+      "id": "digital-10",
+      "deckId": "era-digital",
+      "text": "Hacer ghosting después de una sola cita fallida es desprolijo, pero es una respuesta tan clara como cualquier mensaje."
+    },
+    {
+      "id": "digital-11",
+      "deckId": "era-digital",
+      "text": "Debería existir el derecho automático a borrar todo lo que publicaste en internet antes de los 21 años."
+    },
+    {
+      "id": "digital-12",
+      "deckId": "era-digital",
+      "text": "Responder un mensaje largo con un simple \"👍\" seco se siente pasivo-agresivo aunque el otro no tenga mala intención."
+    },
+    {
+      "id": "digital-13",
+      "deckId": "era-digital",
+      "text": "Los influencers que promocionan apuestas o productos milagrosos tienen la misma responsabilidad que la empresa que estafa."
+    },
+    {
+      "id": "digital-14",
+      "deckId": "era-digital",
+      "text": "Hoy sabemos más de la rutina diaria de desconocidos en Instagram que de nuestros propios vecinos."
+    },
+    {
+      "id": "digital-15",
+      "deckId": "era-digital",
+      "text": "Escuchar audios en velocidad 2x es una genialidad moderna, no falta de paciencia ni de interés."
+    },
+    {
+      "id": "digital-16",
+      "deckId": "era-digital",
+      "text": "En diez años, desahogarse o hacer terapia con una IA va a ser tan normal como hablar con un psicólogo por videollamada."
+    },
+    {
+      "id": "familia-01",
+      "deckId": "familia-y-adultez",
+      "text": "Cortar relación con un familiar tóxico es totalmente sano aunque sea sangre de tu sangre."
+    },
+    {
+      "id": "familia-02",
+      "deckId": "familia-y-adultez",
+      "text": "Tener hijos hoy es una responsabilidad tan enorme que mucha gente debería pensarlo el doble antes de hacerlo por mandato."
+    },
+    {
+      "id": "familia-03",
+      "deckId": "familia-y-adultez",
+      "text": "Tratar a una mascota exactamente igual que a un hijo humano cruza un límite que a veces hasta le hace mal al animal."
+    },
+    {
+      "id": "familia-04",
+      "deckId": "familia-y-adultez",
+      "text": "Los padres no tienen derecho a esperar que sus hijos cumplan los sueños o carreras que ellos no pudieron lograr."
+    },
+    {
+      "id": "familia-05",
+      "deckId": "familia-y-adultez",
+      "text": "Irse a vivir solo apenas te da el presupuesto es indispensable para madurar, aunque al principio cueste llegar a fin de mes."
+    },
+    {
+      "id": "familia-06",
+      "deckId": "familia-y-adultez",
+      "text": "Los abuelos tienen derecho a disfrutar su jubilación y no deberían convertirse automáticamente en niñeros gratuitos."
+    },
+    {
+      "id": "familia-07",
+      "deckId": "familia-y-adultez",
+      "text": "Tus padres tienen derecho a opinar una vez sobre tu vida, pero no a meterse todos los días en tus decisiones."
+    },
+    {
+      "id": "familia-08",
+      "deckId": "familia-y-adultez",
+      "text": "Hacer terapia debería ser tan habitual y preventivo como hacerse un chequeo médico anual."
+    },
+    {
+      "id": "familia-09",
+      "deckId": "familia-y-adultez",
+      "text": "Las fiestas de casamiento gigantes son un gasto desproporcionado pensado más para quedar bien con los invitados que para la pareja."
+    },
+    {
+      "id": "familia-10",
+      "deckId": "familia-y-adultez",
+      "text": "Perdonar a tus padres por los errores que cometieron criándote es necesario para crecer, aunque te hayan dolido."
+    },
+    {
+      "id": "familia-11",
+      "deckId": "familia-y-adultez",
+      "text": "A los 30 casi nadie tiene la vida resuelta; la mayoría simplemente aprendió a disimularlo mejor."
+    },
+    {
+      "id": "familia-12",
+      "deckId": "familia-y-adultez",
+      "text": "Si en una reunión familiar siempre se pudre todo por política o plata, es más inteligente evitar esos temas que \"decir la verdad\"."
+    },
+    {
+      "id": "familia-13",
+      "deckId": "familia-y-adultez",
+      "text": "Tener las cuentas bancarias completamente separadas en una pareja que convive hace años demuestra falta de proyecto en equipo."
+    },
+    {
+      "id": "familia-14",
+      "deckId": "familia-y-adultez",
+      "text": "Criar chicos sin pantallas hasta los 10 años suena ideal en teoría, pero es casi imposible en la vida real."
+    },
+    {
+      "id": "familia-15",
+      "deckId": "familia-y-adultez",
+      "text": "La familia que uno elige de grande suele terminar siendo mucho más contenedora que la familia biológica."
+    },
+    {
+      "id": "familia-16",
+      "deckId": "familia-y-adultez",
+      "text": "Festejar tu cumpleaños después de los 25 se vuelve más un compromiso organizativo que un disfrute real."
+    },
+    {
+      "id": "dilemas-01",
+      "deckId": "dilemas-morales",
+      "text": "Se puede seguir disfrutando la obra de un músico o actor aunque en su vida personal haya sido una pésima persona."
+    },
+    {
+      "id": "dilemas-02",
+      "deckId": "dilemas-morales",
+      "text": "Exagerar un poco en el currículum para conseguir una entrevista es defensa propia frente a un mercado laboral injusto."
+    },
+    {
+      "id": "dilemas-03",
+      "deckId": "dilemas-morales",
+      "text": "Denunciar a un conocido que está cometiendo un delito grave es un deber ciudadano, no una traición."
+    },
+    {
+      "id": "dilemas-04",
+      "deckId": "dilemas-morales",
+      "text": "Piratear películas, series o libros cuando ya pagás varias suscripciones no tiene nada de inmoral."
+    },
+    {
+      "id": "dilemas-05",
+      "deckId": "dilemas-morales",
+      "text": "Confiar en que \"el karma se va a encargar\" cuando alguien te lastimó a propósito es una forma elegante de resignación."
+    },
+    {
+      "id": "dilemas-06",
+      "deckId": "dilemas-morales",
+      "text": "En una emergencia extrema, la mayoría de la gente salvaría a su propia mascota antes que a un desconocido."
+    },
+    {
+      "id": "dilemas-07",
+      "deckId": "dilemas-morales",
+      "text": "Exigirle sacrificios ecológicos al ciudadano común casi no sirve mientras las grandes industrias sigan contaminando igual."
+    },
+    {
+      "id": "dilemas-08",
+      "deckId": "dilemas-morales",
+      "text": "Si te dan vuelto de más en un kiosco de barrio hay que devolverlo siempre, pero si el error es de un banco casi nadie siente culpa."
+    },
+    {
+      "id": "dilemas-09",
+      "deckId": "dilemas-morales",
+      "text": "Las personas que aseguran \"yo soy cero prejuicioso\" suelen ser las que menos registran sus propios prejuicios."
+    },
+    {
+      "id": "dilemas-10",
+      "deckId": "dilemas-morales",
+      "text": "Grabar una conversación a escondidas está justificado si es la única prueba para demostrar que alguien te está estafando o mintiendo."
+    },
+    {
+      "id": "dilemas-11",
+      "deckId": "dilemas-morales",
+      "text": "Un gesto solidario filmado para subir a redes pierde valor moral, aunque la persona ayudada reciba igual el beneficio."
+    },
+    {
+      "id": "dilemas-12",
+      "deckId": "dilemas-morales",
+      "text": "Si tenés pruebas claras de que la pareja de un conocido le está siendo infiel, lo correcto es decírselo aunque te metas en un lío."
+    },
+    {
+      "id": "dilemas-13",
+      "deckId": "dilemas-morales",
+      "text": "Juzgar desde afuera es fácil; casi todos cometeríamos errores parecidos si tuviéramos el mismo poder o tentación."
+    },
+    {
+      "id": "dilemas-14",
+      "deckId": "dilemas-morales",
+      "text": "La venganza no cura la herida, pero a veces devuelve una sensación de equilibrio que el perdón nunca logra."
+    },
+    {
+      "id": "dilemas-15",
+      "deckId": "dilemas-morales",
+      "text": "Colarse en una fila o estacionar mal \"solo dos minutos\" dice mucho más sobre la ética de alguien que sus discursos."
+    },
+    {
+      "id": "dilemas-16",
+      "deckId": "dilemas-morales",
+      "text": "Si existiera la opción real de saber la fecha exacta en que vas a morir, elegirías no saberla nunca."
     }
   ]
 }

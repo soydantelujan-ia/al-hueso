@@ -1,0 +1,26 @@
+{
+  "id": "culturas-y-viajes",
+  "name": "Culturas y Viajes",
+  "description": "Costumbres del mundo, choque cultural, turismo y forma de viajar.",
+  "icon": "🌍",
+  "color": "sky",
+  "order": 6,
+  "cards": [
+    { "id": "cultura-01", "text": "Viajar en un grupo de más de cuatro personas termina siendo más estrés logístico que vacaciones." },
+    { "id": "cultura-02", "text": "Irse a un crucero o all-inclusive no es viajar: es mudarse una semana a un shopping con pileta." },
+    { "id": "cultura-03", "text": "La obsesión de Japón y Europa del norte por las reglas y la puntualidad hace la vida más ordenada, pero mucho más fría que en Latinoamérica." },
+    { "id": "cultura-04", "text": "Emigrar a un país del primer mundo mejora tu economía, pero casi siempre se paga con una soledad difícil de llenar." },
+    { "id": "cultura-05", "text": "Sacarse cincuenta fotos frente a un monumento famoso arruina la experiencia de simplemente sentarse a vivir el lugar." },
+    { "id": "cultura-06", "text": "Viajar dentro de tu propio país vale tanto como ir al exterior: mucha gente conoce Europa pero no conoce su propia tierra." },
+    { "id": "cultura-07", "text": "Si viajás a otro país y te negás a probar la comida local para terminar en una cadena de hamburguesas, desperdiciaste medio viaje." },
+    { "id": "cultura-08", "text": "La costumbre japonesa de no hablar por teléfono ni poner audio sin auriculares en el transporte público debería ser ley en todo el mundo." },
+    { "id": "cultura-09", "text": "Caer de visita a la casa de alguien sin avisar hoy es una invasión, aunque en la cultura de antes se viera como algo cariñoso." },
+    { "id": "cultura-10", "text": "La sobremesa larga sin mirar el reloj es uno de los mayores lujos culturales que las sociedades hiperproductivas perdieron." },
+    { "id": "cultura-11", "text": "Aprender un segundo idioma a fondo te cambia literalmente la personalidad cuando lo hablás." },
+    { "id": "cultura-12", "text": "Quedarse a vivir toda la vida en el mismo barrio donde naciste limita demasiado tu forma de ver el mundo." },
+    { "id": "cultura-13", "text": "Si un turista se enoja en otro país porque no le hablan en su idioma, el problema siempre es del turista." },
+    { "id": "cultura-14", "text": "Mucha gente gasta fortunas en viajar lejos para escapar de problemas que igual se lleva adentro de la valija." },
+    { "id": "cultura-15", "text": "Ir solo a comer a un restaurante o solo al cine debería disfrutarse sin ni un gramo de incomodidad." },
+    { "id": "cultura-16", "text": "Sostener tradiciones familiares solo por obligación arruina las fiestas; si no se disfrutan, hay que cambiarlas." }
+  ]
+}

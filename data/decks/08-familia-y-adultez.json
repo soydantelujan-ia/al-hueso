@@ -1,0 +1,26 @@
+{
+  "id": "familia-y-adultez",
+  "name": "Familia y Vida Adulta",
+  "description": "Límites familiares, crianza, mascotas, convivencia y la realidad de crecer.",
+  "icon": "🧬",
+  "color": "terracotta",
+  "order": 8,
+  "cards": [
+    { "id": "familia-01", "text": "Cortar relación con un familiar tóxico es totalmente sano aunque sea sangre de tu sangre." },
+    { "id": "familia-02", "text": "Tener hijos hoy es una responsabilidad tan enorme que mucha gente debería pensarlo el doble antes de hacerlo por mandato." },
+    { "id": "familia-03", "text": "Tratar a una mascota exactamente igual que a un hijo humano cruza un límite que a veces hasta le hace mal al animal." },
+    { "id": "familia-04", "text": "Los padres no tienen derecho a esperar que sus hijos cumplan los sueños o carreras que ellos no pudieron lograr." },
+    { "id": "familia-05", "text": "Irse a vivir solo apenas te da el presupuesto es indispensable para madurar, aunque al principio cueste llegar a fin de mes." },
+    { "id": "familia-06", "text": "Los abuelos tienen derecho a disfrutar su jubilación y no deberían convertirse automáticamente en niñeros gratuitos." },
+    { "id": "familia-07", "text": "Tus padres tienen derecho a opinar una vez sobre tu vida, pero no a meterse todos los días en tus decisiones." },
+    { "id": "familia-08", "text": "Hacer terapia debería ser tan habitual y preventivo como hacerse un chequeo médico anual." },
+    { "id": "familia-09", "text": "Las fiestas de casamiento gigantes son un gasto desproporcionado pensado más para quedar bien con los invitados que para la pareja." },
+    { "id": "familia-10", "text": "Perdonar a tus padres por los errores que cometieron criándote es necesario para crecer, aunque te hayan dolido." },
+    { "id": "familia-11", "text": "A los 30 casi nadie tiene la vida resuelta; la mayoría simplemente aprendió a disimularlo mejor." },
+    { "id": "familia-12", "text": "Si en una reunión familiar siempre se pudre todo por política o plata, es más inteligente evitar esos temas que \"decir la verdad\"." },
+    { "id": "familia-13", "text": "Tener las cuentas bancarias completamente separadas en una pareja que convive hace años demuestra falta de proyecto en equipo." },
+    { "id": "familia-14", "text": "Criar chicos sin pantallas hasta los 10 años suena ideal en teoría, pero es casi imposible en la vida real." },
+    { "id": "familia-15", "text": "La familia que uno elige de grande suele terminar siendo mucho más contenedora que la familia biológica." },
+    { "id": "familia-16", "text": "Festejar tu cumpleaños después de los 25 se vuelve más un compromiso organizativo que un disfrute real." }
+  ]
+}

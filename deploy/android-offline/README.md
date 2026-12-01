@@ -3,9 +3,11 @@
 > **Estado:** ✅ Compilada, verificada (`4.0 MB`) y lista para instalar y compartir.
 
 ## Archivos y Enlaces de Descarga
-- **Archivo APK local (listo para pasar por WhatsApp / USB / Drive):**
+- **Link directo de descarga automática para compartir con amigos (toca y baja el `.apk` directo):**
+  https://al-hueso.vercel.app/descargar-apk
+- **Archivo APK local (v1.1.0 con 9 mazos y 214 cartas embebidas):**
   `deploy/android-offline/al-hueso-offline.apk` *(excluido del historial Git por `.gitignore`, generado localmente)*
-- **Descarga directa online (GitHub Releases — para compartir enlace a amigos):**
+- **Release en GitHub (almacenamiento del binario):**
   https://github.com/soydantelujan-ia/al-hueso/releases/tag/latest-apk
 
 ## Cómo funciona Offline + Sincronización

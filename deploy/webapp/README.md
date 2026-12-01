@@ -4,8 +4,9 @@
 
 ## Enlaces Activos
 - **Webapp en Producción (Vercel):** https://al-hueso.vercel.app
+- **Descarga directa Android APK (sin pantallas intermedias):** https://al-hueso.vercel.app/descargar-apk
 - **Panel Admin (Carga Masiva de Mazos y Preguntas):** https://al-hueso.vercel.app/admin
-- **Endpoint en vivo de sincronización (Vercel Blob + fallback):** https://al-hueso.vercel.app/api/decks
+- **Endpoint en vivo de sincronización (Vercel Blob + fallback — 9 mazos / 214 cartas v1.1.0):** https://al-hueso.vercel.app/api/decks
 - **JSON estático de respaldo:** https://al-hueso.vercel.app/decks/manifest.json
 - **Repositorio GitHub:** https://github.com/soydantelujan-ia/al-hueso
 - **Respaldo GitHub Raw:** https://raw.githubusercontent.com/soydantelujan-ia/al-hueso/main/public/decks/manifest.json

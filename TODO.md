@@ -57,6 +57,8 @@
 - [x] Implementar UI `/admin` (`src/components/AdminScreen.tsx`) para carga masiva (50–1.100+ preguntas por texto o `.txt`/`.csv`), creación de categorías y edición/borrado
 - [x] Probar carga masiva de 1.100 preguntas con Vitest (`src/__tests__/adminManifestStore.test.ts`)
 - [x] Desplegar en Vercel, verificar `/api/decks` y `/admin` en vivo y actualizar `al-hueso-offline.apk`
+- [x] Sumar 5 categorías nuevas curadas (+80 preguntas inéditas -> 9 mazos y 214 cartas totales, v1.1.0)
+- [x] Crear enlace directo de descarga automática de APK (`https://al-hueso.vercel.app/descargar-apk` -> descarga `.apk` sin pasar por GitHub UI)
 
 ---
 

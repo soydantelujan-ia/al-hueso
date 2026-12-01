@@ -1,0 +1,26 @@
+{
+  "id": "dilemas-morales",
+  "name": "Dilemas Morales",
+  "description": "Zona gris, ética cotidiana, venganza, arte vs artista y verdades incómodas.",
+  "icon": "⚖️",
+  "color": "sage",
+  "order": 9,
+  "cards": [
+    { "id": "dilemas-01", "text": "Se puede seguir disfrutando la obra de un músico o actor aunque en su vida personal haya sido una pésima persona." },
+    { "id": "dilemas-02", "text": "Exagerar un poco en el currículum para conseguir una entrevista es defensa propia frente a un mercado laboral injusto." },
+    { "id": "dilemas-03", "text": "Denunciar a un conocido que está cometiendo un delito grave es un deber ciudadano, no una traición." },
+    { "id": "dilemas-04", "text": "Piratear películas, series o libros cuando ya pagás varias suscripciones no tiene nada de inmoral." },
+    { "id": "dilemas-05", "text": "Confiar en que \"el karma se va a encargar\" cuando alguien te lastimó a propósito es una forma elegante de resignación." },
+    { "id": "dilemas-06", "text": "En una emergencia extrema, la mayoría de la gente salvaría a su propia mascota antes que a un desconocido." },
+    { "id": "dilemas-07", "text": "Exigirle sacrificios ecológicos al ciudadano común casi no sirve mientras las grandes industrias sigan contaminando igual." },
+    { "id": "dilemas-08", "text": "Si te dan vuelto de más en un kiosco de barrio hay que devolverlo siempre, pero si el error es de un banco casi nadie siente culpa." },
+    { "id": "dilemas-09", "text": "Las personas que aseguran \"yo soy cero prejuicioso\" suelen ser las que menos registran sus propios prejuicios." },
+    { "id": "dilemas-10", "text": "Grabar una conversación a escondidas está justificado si es la única prueba para demostrar que alguien te está estafando o mintiendo." },
+    { "id": "dilemas-11", "text": "Un gesto solidario filmado para subir a redes pierde valor moral, aunque la persona ayudada reciba igual el beneficio." },
+    { "id": "dilemas-12", "text": "Si tenés pruebas claras de que la pareja de un conocido le está siendo infiel, lo correcto es decírselo aunque te metas en un lío." },
+    { "id": "dilemas-13", "text": "Juzgar desde afuera es fácil; casi todos cometeríamos errores parecidos si tuviéramos el mismo poder o tentación." },
+    { "id": "dilemas-14", "text": "La venganza no cura la herida, pero a veces devuelve una sensación de equilibrio que el perdón nunca logra." },
+    { "id": "dilemas-15", "text": "Colarse en una fila o estacionar mal \"solo dos minutos\" dice mucho más sobre la ética de alguien que sus discursos." },
+    { "id": "dilemas-16", "text": "Si existiera la opción real de saber la fecha exacta en que vas a morir, elegirías no saberla nunca." }
+  ]
+}

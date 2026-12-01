@@ -1,0 +1,26 @@
+{
+  "id": "laburo-y-plata",
+  "name": "Laburo y Plata",
+  "description": "Sueldos, trabajo remoto, propinas, emprender y códigos con la plata.",
+  "icon": "💼",
+  "color": "amber",
+  "order": 5,
+  "cards": [
+    { "id": "laburo-01", "text": "Hablar abiertamente de cuánto gana cada uno debería ser completamente normal en cualquier grupo." },
+    { "id": "laburo-02", "text": "El trabajo 100% remoto vuelve más cómoda a la gente, pero destruye el sentido de equipo y el aprendizaje rápido." },
+    { "id": "laburo-03", "text": "Dejar propina fija aunque el servicio haya sido malo perpetúa un sistema injusto." },
+    { "id": "laburo-04", "text": "Un título universitario hoy pesa mucho menos que saber venderse y tener contactos." },
+    { "id": "laburo-05", "text": "Si te ofrecen un trabajo que paga el doble pero te arruina los domingos, conviene agarrarlo un par de años igual." },
+    { "id": "laburo-06", "text": "Quedarse fuera de horario \"para ponerse la camiseta\" sin pago extra no es compromiso: es regalar tu tiempo." },
+    { "id": "laburo-07", "text": "Si heredás una fortuna sin haberla trabajado, no tenés autoridad para dar consejos sobre el esfuerzo." },
+    { "id": "laburo-08", "text": "Emprender está demasiado romantizado: para la mayoría es mucho más sano un buen sueldo fijo y apagar la compu a las 18." },
+    { "id": "laburo-09", "text": "Pedir descuento a un emprendedor chico está mal, pero hacérselo a una cadena gigante es totalmente válido." },
+    { "id": "laburo-10", "text": "Dividir la cuenta en partes iguales cuando uno pidió entrada, vino y postre y otro solo agua es un robo socialmente aceptado." },
+    { "id": "laburo-11", "text": "Nadie debería tener que dar explicaciones médicas ni excusas para pedirse un día de descanso mental." },
+    { "id": "laburo-12", "text": "Cambiar de trabajo cada dos años hoy es más inteligente que hacer carrera veinte años en la misma empresa." },
+    { "id": "laburo-13", "text": "Si una tienda online gigante publica por error un precio ridículamente bajo, aprovecharlo está perfecto." },
+    { "id": "laburo-14", "text": "Ahorrar privándote de disfrutar en tus 20 y 30 es una apuesta demasiado arriesgada para un futuro que no tenés asegurado." },
+    { "id": "laburo-15", "text": "Un jefe puede ser buena onda, pero nunca puede ser realmente tu amigo mientras tenga el poder de echarte." },
+    { "id": "laburo-16", "text": "En un viaje o salida grupal, el que organiza todo debería decidir sin que el resto tenga derecho a quejarse después." }
+  ]
+}

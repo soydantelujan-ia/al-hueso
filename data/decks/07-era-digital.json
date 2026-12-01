@@ -1,0 +1,26 @@
+{
+  "id": "era-digital",
+  "name": "Era Digital e IA",
+  "description": "Audios eternos, inteligencia artificial, redes sociales y códigos de WhatsApp.",
+  "icon": "📱",
+  "color": "lavender",
+  "order": 7,
+  "cards": [
+    { "id": "digital-01", "text": "Mandar un audio de WhatsApp de más de dos minutos sin avisar es una falta de respeto al tiempo ajeno." },
+    { "id": "digital-02", "text": "Dejar el celular boca arriba sobre la mesa durante una cena arruina la charla aunque nadie lo agarre." },
+    { "id": "digital-03", "text": "El arte o la música creados con inteligencia artificial pueden emocionar igual que una obra humana, y rechazarlos es puro prejuicio." },
+    { "id": "digital-04", "text": "Subir fotos y videos de hijos chicos a redes públicas debería estar prohibido porque ellos no pueden dar su consentimiento." },
+    { "id": "digital-05", "text": "Desactivar el doble tilde azul y la última conexión es salud mental, no señal de que tenés algo que ocultar." },
+    { "id": "digital-06", "text": "La cultura de la cancelación en redes busca más morbo y castigo rápido que justicia real." },
+    { "id": "digital-07", "text": "Las plataformas de streaming arruinaron la magia de esperar un capítulo por semana y comentarlo al día siguiente." },
+    { "id": "digital-08", "text": "Filmar a un desconocido pasando un papelón para subirlo a TikTok te convierte en peor persona que el protagonista del video." },
+    { "id": "digital-09", "text": "La inteligencia artificial nos está volviendo más vagos para pensar, igual que el GPS nos hizo perder el sentido de orientación." },
+    { "id": "digital-10", "text": "Hacer ghosting después de una sola cita fallida es desprolijo, pero es una respuesta tan clara como cualquier mensaje." },
+    { "id": "digital-11", "text": "Debería existir el derecho automático a borrar todo lo que publicaste en internet antes de los 21 años." },
+    { "id": "digital-12", "text": "Responder un mensaje largo con un simple \"👍\" seco se siente pasivo-agresivo aunque el otro no tenga mala intención." },
+    { "id": "digital-13", "text": "Los influencers que promocionan apuestas o productos milagrosos tienen la misma responsabilidad que la empresa que estafa." },
+    { "id": "digital-14", "text": "Hoy sabemos más de la rutina diaria de desconocidos en Instagram que de nuestros propios vecinos." },
+    { "id": "digital-15", "text": "Escuchar audios en velocidad 2x es una genialidad moderna, no falta de paciencia ni de interés." },
+    { "id": "digital-16", "text": "En diez años, desahogarse o hacer terapia con una IA va a ser tan normal como hablar con un psicólogo por videollamada." }
+  ]
+}

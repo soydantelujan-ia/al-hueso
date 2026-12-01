@@ -10,10 +10,10 @@ import {
 import type { DeckManifest } from '../types/game';
 
 describe('Deck Manifest & Sync Engine', () => {
-  it('bundles all 4 official decks and exactly 134 unique cards', () => {
+  it('bundles all 9 official decks and exactly 214 unique cards', () => {
     const manifest = bundledManifest as DeckManifest;
-    expect(manifest.decks).toHaveLength(4);
-    expect(manifest.cards).toHaveLength(134);
+    expect(manifest.decks).toHaveLength(9);
+    expect(manifest.cards).toHaveLength(214);
 
     const counts = manifest.cards.reduce<Record<string, number>>((acc, c) => {
       acc[c.deckId] = (acc[c.deckId] ?? 0) + 1;
@@ -25,10 +25,15 @@ describe('Deck Manifest & Sync Engine', () => {
       amor: 32,
       amigos: 32,
       picante: 32,
+      'laburo-y-plata': 16,
+      'culturas-y-viajes': 16,
+      'era-digital': 16,
+      'familia-y-adultez': 16,
+      'dilemas-morales': 16,
     });
 
     const uniqueIds = new Set(manifest.cards.map((c) => c.id));
-    expect(uniqueIds.size).toBe(134);
+    expect(uniqueIds.size).toBe(214);
   });
 
   it('keeps public/decks/manifest.json synchronized with src/data/bundledManifest.json', () => {
@@ -38,22 +43,26 @@ describe('Deck Manifest & Sync Engine', () => {
 
     expect(validated).not.toBeNull();
     expect(validated?.contentHash).toBe((bundledManifest as DeckManifest).contentHash);
-    expect(validated?.cards).toHaveLength(134);
+    expect(validated?.cards).toHaveLength(214);
   });
 
   it('preserves user custom decks, custom cards, and inline edits across remote sync updates', () => {
     const initial = bundledManifest as DeckManifest;
     const updatedRemote: DeckManifest = {
       ...initial,
-      contentVersion: '1.1.0',
+      contentVersion: '1.2.0',
       contentHash: 'newhash12345',
       decks: [
         ...initial.decks,
-        { id: 'trabajo', name: 'Expansión Laburo', icon: '💼', color: 'amber', order: 5 },
+        { id: 'trabajo-extra', name: 'Expansión Extra', icon: '🎯', color: 'amber', order: 10 },
       ],
       cards: [
         ...initial.cards,
-        { id: 'trabajo-01', deckId: 'trabajo', text: 'Trabajar remoto rinde más que ir a la oficina.' },
+        {
+          id: 'trabajo-extra-01',
+          deckId: 'trabajo-extra',
+          text: 'Trabajar cuatro días por semana debería ser ley.',
+        },
       ],
     };
 
@@ -66,9 +75,9 @@ describe('Deck Manifest & Sync Engine', () => {
       },
     });
 
-    expect(resolved.decks.map((d) => d.id)).toContain('trabajo');
+    expect(resolved.decks.map((d) => d.id)).toContain('trabajo-extra');
     expect(resolved.decks.map((d) => d.id)).toContain('mi-mazo');
-    expect(resolved.cards).toHaveLength(136);
+    expect(resolved.cards).toHaveLength(initial.cards.length + 2);
 
     const editedCard = resolved.cards.find((c) => c.id === 'clasico-01');
     expect(editedCard?.text).toBe('Texto editado por el usuario');
@@ -84,13 +93,13 @@ describe('Deck Manifest & Sync Engine', () => {
       contentHash: 'changedhash01',
       decks: [
         ...prev.decks,
-        { id: 'viajes', name: 'Viajes', icon: '✈️', color: 'sky', order: 5 },
+        { id: 'viajes-extra', name: 'Viajes Extra', icon: '✈️', color: 'sky', order: 10 },
       ],
       cards: [
         ...prev.cards.map((c, idx) =>
           idx === 0 ? { ...c, text: `${c.text} (corregida)` } : c,
         ),
-        { id: 'viajes-01', deckId: 'viajes', text: 'Viajar sin itinerario es mejor.' },
+        { id: 'viajes-extra-01', deckId: 'viajes-extra', text: 'Viajar sin itinerario es mejor.' },
       ],
     };
 
