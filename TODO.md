@@ -59,6 +59,7 @@
 - [x] Desplegar en Vercel, verificar `/api/decks` y `/admin` en vivo y actualizar `al-hueso-offline.apk`
 - [x] Sumar 5 categorías nuevas curadas (+80 preguntas inéditas -> 9 mazos y 214 cartas totales, v1.1.0)
 - [x] Crear enlace directo de descarga automática de APK (`https://al-hueso.vercel.app/descargar-apk` -> descarga `.apk` sin pasar por GitHub UI)
+- [x] Restaurar 100% fielmente el motor de audio original de Gemini Canvas (`SoundFX`: compresor `-16dB`/ratio `10`, multi-oscilador detune, ruido blanco filtrado para cartas y frecuencias exactas)
 
 ---
 

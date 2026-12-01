@@ -77,15 +77,16 @@
 
 ---
 
-## 4. Diseño de Audio (Web Audio API Potente)
-Para que se escuche fuerte y claro en parlantes de celular sin depender de archivos `.mp3` externos (ideal también para el futuro modo **offline**):
-- **Compresor dinámico (`DynamicsCompressorNode`)** conectado antes de `audioCtx.destination` para maximizar volumen percibido sin saturar.
+## 4. Diseño de Audio (Web Audio API Potente — Parámetros Originales)
+Para que se escuche fuerte y claro en parlantes de celular sin depender de archivos `.mp3` externos (ideal también para el modo **offline**):
+- **Compresor dinámico (`DynamicsCompressorNode`)** (`threshold: -16`, `knee: 12`, `ratio: 10`, `attack: 0.002`, `release: 0.15`) conectado a `masterGain (0.95)` -> `audioCtx.destination`.
+- **Síntesis multi-oscilador:** Capas simultáneas `['triangle', 'sawtooth', 'sine']` con ligero detune (`+6` / `-5` cents) para dar presencia en parlantes pequeños.
 - **Auto-unlock:** Desbloqueo automático de `AudioContext` en el primer toque del usuario en móvil.
-- **Toggle persistente:** `🔊 Sonido ON / 🔇 Silencio` guardado en `localStorage`.
-- **Eventos sonoros sintetizados:**
-  - Pulsos de cuenta regresiva (`3`, `2`, `1`).
-  - Doble timbre/buzzer potente en `¡PULGARES YA!`.
-  - Sonido suave de carta al pasar / mezclar mazo.
-  - Redoble de ruleta + chime al sortear en `Quién arranca` o `Abogado del Diablo`.
-  - Sonido tipo moneda/victoria al sumar `+1` punto.
-  - Clic táctil sutil en botones principales.
+- **Toggle persistente:** `🔊 Sonido ON / 🔇 Silencio` guardado en `localStorage` (al activar reproduce el chime `pointAwarded`).
+- **Eventos sonoros exactos:**
+  - `click`: `520Hz -> 340Hz` (`triangle + sine`, `0.055s`).
+  - `countdownStep` (`3`, `2`, `1` cada `780ms`): `350Hz` / `440Hz` / `550Hz` con sub-octava (`baseFreq * 0.5`).
+  - `thumbsGo`: bocina doble en `[660, 880, 1100]` (`0.16s` + `0.48s` a `0.14s`).
+  - `cardSwipe`: ruido blanco filtrado (`bandpass 1100Hz -> 3400Hz`, `Q: 1.6`, `0.095s`) — 1 roce al pasar carta, 3 roces al mezclar.
+  - `rouletteTick` + `rouletteWinner`: ticks `480 + (step % 6) * 45` cada `85ms` (12 pasos) + remate `[587.33, 880]` -> `[783.99, 1174.66]`.
+  - `pointAwarded`: doble campanita `[587.33, 1174.66]` -> `[880, 1760]`.

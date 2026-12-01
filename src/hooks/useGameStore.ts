@@ -199,7 +199,7 @@ export function useGameStore() {
     setPersisted((prev) => {
       const next = !prev.soundEnabled;
       soundEngine.setEnabled(next);
-      if (next) soundEngine.playTap();
+      if (next) soundEngine.playPoint();
       return { ...prev, soundEnabled: next };
     });
   }, []);

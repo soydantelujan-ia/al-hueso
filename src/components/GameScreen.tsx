@@ -107,29 +107,43 @@ export function GameScreen({
     setAutoDelaySeconds(7);
   }, [autoCountdownEnabled, currentCard?.id, roundNonce]);
 
+  const vibrateShort = (pattern: number | number[]) => {
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pattern);
+      }
+    } catch {
+      // Ignore on unsupported browsers
+    }
+  };
+
   const startThumbsCountdown = useCallback(() => {
     clearRoundTimers();
     setAutoDelaySeconds(null);
     setHighlight(null);
     setCountdown(3);
     soundEngine.playCountdownTick(3);
+    vibrateShort(45);
 
     timersRef.current.push(
       window.setTimeout(() => {
         setCountdown(2);
         soundEngine.playCountdownTick(2);
-      }, 800),
+        vibrateShort(45);
+      }, 780),
       window.setTimeout(() => {
         setCountdown(1);
         soundEngine.playCountdownTick(1);
-      }, 1600),
+        vibrateShort(45);
+      }, 1560),
       window.setTimeout(() => {
         setCountdown('GO');
         soundEngine.playThumbsGo();
-      }, 2400),
+        vibrateShort([90, 45, 120]);
+      }, 2340),
       window.setTimeout(() => {
         setCountdown(null);
-      }, 4800),
+      }, 4740),
     );
   }, [clearRoundTimers]);
 
@@ -194,11 +208,12 @@ export function GameScreen({
 
     setIsSpinning(true);
     let step = 0;
-    const totalSteps = 10;
+    const totalSteps = 12;
 
     const interval = window.setInterval(() => {
       const candidate = players[step % players.length];
       soundEngine.playRouletteTick(step);
+      vibrateShort(18);
       setHighlight({
         kind,
         title: kind === 'starter' ? 'Sorteando quién arranca...' : 'Eligiendo Abogado del Diablo...',
@@ -210,6 +225,7 @@ export function GameScreen({
         window.clearInterval(interval);
         const winner = players[Math.floor(Math.random() * players.length)];
         setIsSpinning(false);
+        vibrateShort([70, 40, 90]);
         if (kind === 'starter') {
           soundEngine.playRouletteWinner();
           setHighlight({
@@ -226,7 +242,7 @@ export function GameScreen({
           });
         }
       }
-    }, 95);
+    }, 85);
 
     timersRef.current.push(interval);
   };

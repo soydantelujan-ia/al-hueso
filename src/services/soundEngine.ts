@@ -1,14 +1,29 @@
 /**
- * Motor de audio sintetizado vía Web Audio API + DynamicsCompressorNode
- * Optimizado para sonar fuerte y claro en parlantes de celular y funcionar 100% offline.
+ * Motor de audio potente original de "Al hueso" (Web Audio API + DynamicsCompressorNode).
+ * Portado 1:1 desde el prototipo original de Gemini Canvas:
+ * - Síntesis multi-oscilador (triangle + sawtooth + sine) con ligero detune (+6 / -5 cents)
+ * - Ruido blanco filtrado (bandpass 1100Hz -> 3400Hz) para roce de cartas y mezcla
+ * - Compresor dinámico (-16 dB, ratio 10) para sonar fuerte y claro en parlantes de celular
  */
+type WaveType = OscillatorType;
+
+interface ToneOptions {
+  freqs?: number[];
+  typeMix?: WaveType[];
+  duration?: number;
+  gainPeak?: number;
+  delay?: number;
+  slideTo?: number | null;
+}
+
 class SoundEngine {
   private ctx: AudioContext | null = null;
-  private outputNode: AudioNode | null = null;
+  private compressor: DynamicsCompressorNode | null = null;
+  private masterGain: GainNode | null = null;
   private enabled = true;
 
   public setEnabled(next: boolean): void {
-    this.enabled = next;
+    this.enabled = Boolean(next);
   }
 
   public isEnabled(): boolean {
@@ -16,34 +31,35 @@ class SoundEngine {
   }
 
   public unlock(): void {
-    const ctx = this.ensureContext();
+    const ctx = this.initContext();
     if (ctx && ctx.state === 'suspended') {
       void ctx.resume().catch(() => {});
     }
   }
 
-  private ensureContext(): AudioContext | null {
+  private initContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return null;
-
     if (!this.ctx) {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return null;
+
       this.ctx = new AudioCtx();
-      const compressor = this.ctx.createDynamicsCompressor();
-      compressor.threshold.setValueAtTime(-18, this.ctx.currentTime);
-      compressor.knee.setValueAtTime(12, this.ctx.currentTime);
-      compressor.ratio.setValueAtTime(8, this.ctx.currentTime);
-      compressor.attack.setValueAtTime(0.003, this.ctx.currentTime);
-      compressor.release.setValueAtTime(0.15, this.ctx.currentTime);
 
-      const masterGain = this.ctx.createGain();
-      masterGain.gain.setValueAtTime(1.15, this.ctx.currentTime);
+      // Compresor dinámico para maximizar sonoridad sin distorsión en parlantes de celular
+      this.compressor = this.ctx.createDynamicsCompressor();
+      this.compressor.threshold.setValueAtTime(-16, this.ctx.currentTime);
+      this.compressor.knee.setValueAtTime(12, this.ctx.currentTime);
+      this.compressor.ratio.setValueAtTime(10, this.ctx.currentTime);
+      this.compressor.attack.setValueAtTime(0.002, this.ctx.currentTime);
+      this.compressor.release.setValueAtTime(0.15, this.ctx.currentTime);
 
-      compressor.connect(masterGain);
-      masterGain.connect(this.ctx.destination);
-      this.outputNode = compressor;
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(0.95, this.ctx.currentTime);
+
+      this.compressor.connect(this.masterGain);
+      this.masterGain.connect(this.ctx.destination);
     }
 
     if (this.ctx.state === 'suspended') {
@@ -52,98 +68,201 @@ class SoundEngine {
     return this.ctx;
   }
 
-  private tone(
-    freqStart: number,
-    freqEnd: number,
-    durationSec: number,
-    type: OscillatorType = 'triangle',
-    volume = 0.55,
-    delaySec = 0,
-  ): void {
+  private playTone({
+    freqs = [440],
+    typeMix = ['triangle', 'sawtooth', 'sine'],
+    duration = 0.18,
+    gainPeak = 0.75,
+    delay = 0,
+    slideTo = null,
+  }: ToneOptions): void {
     if (!this.enabled) return;
-    const ctx = this.ensureContext();
-    if (!ctx || !this.outputNode) return;
+    const audioCtx = this.initContext();
+    if (!audioCtx || !this.compressor) return;
 
-    const start = ctx.currentTime + delaySec;
-    const stop = start + durationSec;
+    const start = audioCtx.currentTime + delay;
+    const end = start + duration;
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    freqs.forEach((freq, fIdx) => {
+      const perVoiceGain = gainPeak / Math.sqrt(freqs.length * typeMix.length);
 
-    osc.type = type;
-    osc.frequency.setValueAtTime(freqStart, start);
-    if (freqEnd !== freqStart) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), stop);
-    }
+      typeMix.forEach((waveType, wIdx) => {
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
 
-    gain.gain.setValueAtTime(0.001, start);
-    gain.gain.linearRampToValueAtTime(volume, start + Math.min(0.015, durationSec * 0.25));
-    gain.gain.exponentialRampToValueAtTime(0.001, stop);
+        osc.type = waveType;
+        const detuneCents = wIdx === 1 ? 6 : wIdx === 2 ? -5 : 0;
+        osc.detune.setValueAtTime(detuneCents, start);
+        osc.frequency.setValueAtTime(freq, start);
 
-    osc.connect(gain);
-    gain.connect(this.outputNode);
+        if (slideTo && fIdx === 0) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, end);
+        }
 
-    osc.start(start);
-    osc.stop(stop + 0.02);
+        const weight = waveType === 'sawtooth' ? 0.55 : 1.0;
+        const peak = Math.min(0.95, perVoiceGain * weight);
+
+        env.gain.setValueAtTime(0.001, start);
+        env.gain.linearRampToValueAtTime(peak, start + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.001, end);
+
+        osc.connect(env);
+        env.connect(this.compressor!);
+
+        osc.start(start);
+        osc.stop(end + 0.02);
+      });
+    });
   }
 
+  private cardSwipe(isShuffle = false): void {
+    if (!this.enabled) return;
+    const audioCtx = this.initContext();
+    if (!audioCtx || !this.compressor) return;
+
+    const swipes = isShuffle ? 3 : 1;
+    for (let s = 0; s < swipes; s += 1) {
+      const start = audioCtx.currentTime + s * 0.065;
+      const dur = 0.095;
+      const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i += 1) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1100, start);
+      filter.frequency.exponentialRampToValueAtTime(3400, start + dur);
+      filter.Q.setValueAtTime(1.6, start);
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.001, start);
+      env.gain.linearRampToValueAtTime(0.85, start + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+      noise.connect(filter);
+      filter.connect(env);
+      env.connect(this.compressor);
+
+      noise.start(start);
+      noise.stop(start + dur + 0.01);
+    }
+  }
+
+  // 1. Clic táctil limpio para botones y mazos
   public playTap(): void {
-    this.tone(520, 420, 0.045, 'triangle', 0.3);
+    this.playTone({
+      freqs: [520],
+      typeMix: ['triangle', 'sine'],
+      duration: 0.055,
+      gainPeak: 0.5,
+      slideTo: 340,
+    });
   }
 
-  public playCardFlip(): void {
-    this.tone(360, 640, 0.08, 'sine', 0.35);
-    this.tone(680, 740, 0.06, 'triangle', 0.22, 0.04);
-  }
-
-  public playShuffle(): void {
-    for (let i = 0; i < 4; i += 1) {
-      this.tone(320 + i * 90, 480 + i * 95, 0.055, 'triangle', 0.32, i * 0.045);
-    }
-  }
-
+  // 2. Cuenta regresiva 3... 2... 1... (golpes graves y percusivos ascendentes)
   public playCountdownTick(step: 3 | 2 | 1): void {
-    const freqMap: Record<3 | 2 | 1, number> = { 3: 440, 2: 523.25, 1: 659.25 };
-    const f = freqMap[step];
-    this.tone(f, f * 0.96, 0.17, 'square', 0.52);
-    this.tone(f * 0.5, f * 0.5, 0.14, 'triangle', 0.45);
+    const map: Record<3 | 2 | 1, number> = {
+      3: 350,
+      2: 440,
+      1: 550,
+    };
+    const baseFreq = map[step] || 440;
+    this.playTone({
+      freqs: [baseFreq * 0.5, baseFreq],
+      typeMix: ['triangle', 'sawtooth', 'sine'],
+      duration: 0.22,
+      gainPeak: 0.9,
+    });
   }
 
+  // 3. ¡PULGARES YA! (acorde/bocina doble de programa de juegos bien fuerte y brillante)
   public playThumbsGo(): void {
-    // Doble timbre potente estilo game-show para "¡PULGARES YA!"
-    this.tone(784, 880, 0.18, 'sawtooth', 0.65, 0);
-    this.tone(1046.5, 1174.66, 0.38, 'square', 0.72, 0.11);
-    this.tone(523.25, 523.25, 0.35, 'triangle', 0.55, 0.11);
+    this.playTone({
+      freqs: [660, 880, 1100],
+      typeMix: ['triangle', 'sawtooth', 'sine'],
+      duration: 0.16,
+      gainPeak: 0.95,
+      delay: 0,
+    });
+    this.playTone({
+      freqs: [660, 880, 1100],
+      typeMix: ['triangle', 'sawtooth', 'sine'],
+      duration: 0.48,
+      gainPeak: 0.98,
+      delay: 0.14,
+    });
   }
 
-  public playRouletteTick(stepIndex = 0): void {
-    const f = 480 + (stepIndex % 5) * 65;
-    this.tone(f, f * 0.85, 0.045, 'triangle', 0.42);
+  // 4. Siguiente / anterior carta (roce rápido de carta con ruido blanco filtrado)
+  public playCardFlip(): void {
+    this.cardSwipe(false);
   }
 
+  // 4b. Mezclar mazo (triple roce rápido de cartas)
+  public playShuffle(): void {
+    this.cardSwipe(true);
+  }
+
+  // 5. Tick rápido de ruleta para sorteos
+  public playRouletteTick(pitchStep = 0): void {
+    const freq = 480 + (pitchStep % 6) * 45;
+    this.playTone({
+      freqs: [freq],
+      typeMix: ['triangle', 'sawtooth'],
+      duration: 0.045,
+      gainPeak: 0.65,
+    });
+  }
+
+  // 6. Remate festivo al salir elegido un jugador (Quién arranca / Abogado del Diablo)
   public playRouletteWinner(): void {
-    this.tone(523.25, 523.25, 0.11, 'triangle', 0.6, 0);
-    this.tone(659.25, 659.25, 0.11, 'triangle', 0.62, 0.09);
-    this.tone(783.99, 783.99, 0.14, 'triangle', 0.65, 0.18);
-    this.tone(1046.5, 1046.5, 0.32, 'square', 0.58, 0.27);
+    this.playTone({
+      freqs: [587.33, 880],
+      typeMix: ['triangle', 'sawtooth', 'sine'],
+      duration: 0.13,
+      gainPeak: 0.9,
+      delay: 0,
+    });
+    this.playTone({
+      freqs: [783.99, 1174.66],
+      typeMix: ['triangle', 'sawtooth', 'sine'],
+      duration: 0.34,
+      gainPeak: 0.95,
+      delay: 0.11,
+    });
   }
 
   public playDevilsAdvocate(): void {
-    // Acorde dramático descendente/tenso para Abogado del Diablo
-    this.tone(311.13, 293.66, 0.22, 'sawtooth', 0.58, 0);
-    this.tone(466.16, 440, 0.28, 'sawtooth', 0.55, 0.14);
-    this.tone(622.25, 587.33, 0.36, 'square', 0.52, 0.24);
+    this.playRouletteWinner();
   }
 
+  // 7. Sumar punto (+1): doble campanita ascendente 587Hz -> 880Hz
   public playPoint(): void {
-    this.tone(987.77, 987.77, 0.09, 'sine', 0.6, 0);
-    this.tone(1318.51, 1318.51, 0.24, 'triangle', 0.65, 0.08);
+    this.playTone({
+      freqs: [587.33, 1174.66],
+      typeMix: ['triangle', 'sine'],
+      duration: 0.12,
+      gainPeak: 0.85,
+      delay: 0,
+    });
+    this.playTone({
+      freqs: [880, 1760],
+      typeMix: ['triangle', 'sine'],
+      duration: 0.28,
+      gainPeak: 0.92,
+      delay: 0.1,
+    });
   }
 
+  // 8. Fin del cronómetro opcional de debate
   public playTimerDone(): void {
-    for (let i = 0; i < 3; i += 1) {
-      this.tone(880, 784, 0.14, 'square', 0.62, i * 0.18);
-    }
+    this.playThumbsGo();
   }
 }
 
