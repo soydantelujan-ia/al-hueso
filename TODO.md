@@ -50,6 +50,16 @@
 
 ---
 
+## Fase 4: Panel Admin `/admin` y Carga Masiva 100% en Vercel (Vercel Blob)
+- [x] Crear Vercel Blob Store (`al-hueso-decks`) y variable `ADMIN_PASSWORD` en el proyecto `al-hueso`
+- [x] Instalar `@vercel/blob` y crear endpoints `api/decks.js` (público con CORS) y `api/admin/decks.js` (autenticado con `x-admin-password`)
+- [x] Apuntar Webapp y Android APK a `/api/decks` (`https://al-hueso.vercel.app/api/decks`) como fuente principal de sincronización
+- [x] Implementar UI `/admin` (`src/components/AdminScreen.tsx`) para carga masiva (50–1.100+ preguntas por texto o `.txt`/`.csv`), creación de categorías y edición/borrado
+- [x] Probar carga masiva de 1.100 preguntas con Vitest (`src/__tests__/adminManifestStore.test.ts`)
+- [x] Desplegar en Vercel, verificar `/api/decks` y `/admin` en vivo y actualizar `al-hueso-offline.apk`
+
+---
+
 ## Ideas / Backlog Futuro
 - [ ] Exportar/importar mazos personalizados entre amigos (JSON o QR/enlace)
 - [ ] Nuevas expansiones temáticas subidas en `data/decks/` para sincronización automática

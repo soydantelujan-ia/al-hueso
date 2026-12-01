@@ -1,23 +1,27 @@
-# Deploy — Versión 1: Webapp (GitHub + Vercel)
+# Deploy — Versión 1: Webapp (GitHub + Vercel + Panel Admin)
 
-> **Estado:** ✅ Desarrollada, publicada en GitHub y desplegada en Vercel.
+> **Estado:** ✅ Desarrollada, publicada en GitHub, desplegada en Vercel y conectada a **Vercel Blob**.
 
 ## Enlaces Activos
 - **Webapp en Producción (Vercel):** https://al-hueso.vercel.app
+- **Panel Admin (Carga Masiva de Mazos y Preguntas):** https://al-hueso.vercel.app/admin
+- **Endpoint en vivo de sincronización (Vercel Blob + fallback):** https://al-hueso.vercel.app/api/decks
+- **JSON estático de respaldo:** https://al-hueso.vercel.app/decks/manifest.json
 - **Repositorio GitHub:** https://github.com/soydantelujan-ia/al-hueso
-- **Endpoint de sincronización de mazos (CORS habilitado en `vercel.json`):**
-  - Principal (Vercel): https://al-hueso.vercel.app/decks/manifest.json
-  - Respaldo automático (GitHub Raw): https://raw.githubusercontent.com/soydantelujan-ia/al-hueso/main/public/decks/manifest.json
+- **Respaldo GitHub Raw:** https://raw.githubusercontent.com/soydantelujan-ia/al-hueso/main/public/decks/manifest.json
 
-## Flujo de Actualización Automática
-1. Editá o agregá preguntas en `data/decks/` y subí `contentVersion` en `data/catalog.json`.
-2. Ejecutá `npm run decks:build` y hacé `git push` a `main`.
-3. **Vercel** compila automáticamente con Vite (`npm run build` -> `dist/`) y publica la nueva versión en `https://al-hueso.vercel.app`.
-4. Todas las **Android APK** descargan automáticamente el nuevo `/decks/manifest.json` desde Vercel cuando detectan internet.
+## Panel Admin `/admin` (100% dentro de Vercel)
+- **Almacenamiento:** Vercel Blob (`al-hueso-decks`) conectado al proyecto vía `BLOB_READ_WRITE_TOKEN`.
+- **Clave de acceso:** definida en Vercel → **Settings → Environment Variables → `ADMIN_PASSWORD`** (clave inicial configurada: `AlHueso2026!`, modificable en cualquier momento desde Vercel).
+- **Capacidades:**
+  - Pegar o subir `.txt`/`.csv` con **50, 500 o 1.100+ preguntas** de una sola vez (deduplicación automática + vista previa).
+  - Crear nuevas categorías oficiales con ícono, color y preguntas iniciales.
+  - Buscar, editar o eliminar cartas oficiales.
+  - Publicación en <1 segundo: tanto la **Webapp** como las **Android APK** descargan las preguntas nuevas apenas detectan internet y las guardan para seguir jugando **100% offline**.
 
 ## Checklist de Configuración
 - [x] Repositorio GitHub creado y conectado (`soydantelujan-ia/al-hueso`)
 - [x] `vite` declarado en `devDependencies` y `vercel.json` configurado (`framework: "vite"`, `outputDirectory: "dist"`)
-- [x] `vercel.json` con CORS `*` en `/decks/(.*)` y rewrite SPA seguro
-- [x] Despliegue en producción activo (`https://al-hueso.vercel.app`)
-- [x] Endpoint `/decks/manifest.json` accesible públicamente
+- [x] Vercel Blob `al-hueso-decks` conectado (`BLOB_READ_WRITE_TOKEN`) y `ADMIN_PASSWORD` configurada
+- [x] Endpoints `api/decks.js` y `api/admin/decks.js` desplegados
+- [x] Webapp (`https://al-hueso.vercel.app`) y Panel Admin (`https://al-hueso.vercel.app/admin`) activos

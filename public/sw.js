@@ -1,5 +1,11 @@
-const CACHE_NAME = 'al-hueso-shell-v1';
-const APP_SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/decks/manifest.json'];
+const CACHE_NAME = 'al-hueso-shell-v2';
+const APP_SHELL_URLS = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/icon.svg',
+  '/decks/manifest.json',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -28,13 +34,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for deck manifest so updates arrive immediately when online
-  if (url.pathname.startsWith('/decks/')) {
+  // Never intercept admin endpoints
+  if (url.pathname.startsWith('/api/admin')) return;
+
+  // Network-first for deck manifest API & static JSON so updates arrive immediately
+  if (url.pathname.startsWith('/decks/') || url.pathname === '/api/decks') {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const clone = res.clone();
-          void caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (res.ok) {
+            const clone = res.clone();
+            void caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return res;
         })
         .catch(() => caches.match(request)),

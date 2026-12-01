@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AdminScreen } from './components/AdminScreen';
 import { ConfirmRestoreModal } from './components/ConfirmRestoreModal';
 import { EditCardModal } from './components/EditCardModal';
 import { GameScreen } from './components/GameScreen';
@@ -9,12 +10,36 @@ import { SyncModal } from './components/SyncModal';
 import { useGameStore } from './hooks/useGameStore';
 import type { Card } from './types/game';
 
+function isAdminRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/admin';
+}
+
 export function App() {
   const store = useGameStore();
+  const [adminMode, setAdminMode] = useState<boolean>(() => isAdminRoute());
   const [newCategoryOpen, setNewCategoryOpen] = useState(false);
   const [syncOpen, setSyncOpen] = useState(false);
   const [restoreOpen, setRestoreOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
+
+  useEffect(() => {
+    const onPopState = () => setAdminMode(isAdminRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  if (adminMode) {
+    return (
+      <AdminScreen
+        onBackToGame={() => {
+          window.history.pushState({}, '', '/');
+          setAdminMode(false);
+          void store.runSync(true);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-dvh bg-[#FAF3E8] text-[#2C2621]">
