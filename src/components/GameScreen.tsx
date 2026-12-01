@@ -65,11 +65,14 @@ export function GameScreen({
 }: GameScreenProps) {
   const [countdown, setCountdown] = useState<CountdownPhase>(null);
   const [autoDelaySeconds, setAutoDelaySeconds] = useState<number | null>(null);
+  const [postThumbsWait, setPostThumbsWait] = useState<number | null>(null);
+  const [preTimerWait, setPreTimerWait] = useState<number | null>(null);
   const [highlight, setHighlight] = useState<RoundHighlight | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
 
-  // Temporizador opcional de debate (60s / 90s / 120s)
+  // Temporizador de debate (60s / 90s / 120s)
   const [timerOpen, setTimerOpen] = useState(false);
+  const [preferredTimerDuration, setPreferredTimerDuration] = useState<60 | 90 | 120>(90);
   const [timerSeconds, setTimerSeconds] = useState(90);
   const [timerRunning, setTimerRunning] = useState(false);
 
@@ -92,11 +95,13 @@ export function GameScreen({
   useEffect(() => {
     clearRoundTimers();
     setCountdown(null);
+    setPostThumbsWait(null);
+    setPreTimerWait(null);
     setHighlight(null);
     setIsSpinning(false);
     setTimerRunning(false);
-    setTimerSeconds(90);
-  }, [currentCard?.id, roundNonce, clearRoundTimers]);
+    setTimerSeconds(preferredTimerDuration);
+  }, [currentCard?.id, roundNonce, clearRoundTimers, preferredTimerDuration]);
 
   // Reinicia la espera de 7s al cambiar de carta/ronda si Auto está activo
   useEffect(() => {
@@ -107,7 +112,7 @@ export function GameScreen({
     setAutoDelaySeconds(7);
   }, [autoCountdownEnabled, currentCard?.id, roundNonce]);
 
-  const vibrateShort = (pattern: number | number[]) => {
+  const vibrateShort = useCallback((pattern: number | number[]) => {
     try {
       if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pattern);
@@ -115,11 +120,89 @@ export function GameScreen({
     } catch {
       // Ignore on unsupported browsers
     }
-  };
+  }, []);
+
+  const runPlayerRoulette = useCallback(
+    (kind: 'starter' | 'devil') => {
+      clearRoundTimers();
+      setAutoDelaySeconds(null);
+      setPostThumbsWait(null);
+      setPreTimerWait(null);
+      setCountdown(null);
+
+      if (players.length === 0) {
+        if (kind === 'starter') {
+          soundEngine.playRouletteWinner();
+          const fallback =
+            NO_PLAYER_FALLBACKS[Math.floor(Math.random() * NO_PLAYER_FALLBACKS.length)];
+          setHighlight({
+            kind: 'starter',
+            title: '🎙️ Quién arranca el debate',
+            subtitle: `${fallback} (Podés sumar nombres desde ← Mazos).`,
+          });
+        } else {
+          soundEngine.playDevilsAdvocate();
+          setHighlight({
+            kind: 'devil',
+            title: '😈 ¡Abogado del Diablo!',
+            subtitle:
+              'El dueño del teléfono (o el de su derecha) tiene que defender la postura contraria aunque no piense así.',
+          });
+        }
+        setPreTimerWait(3);
+        return;
+      }
+
+      setIsSpinning(true);
+      let step = 0;
+      const totalSteps = 12;
+
+      const interval = window.setInterval(() => {
+        const candidate = players[step % players.length];
+        soundEngine.playRouletteTick(step);
+        vibrateShort(18);
+        setHighlight({
+          kind,
+          title:
+            kind === 'starter' ? 'Sorteando quién arranca...' : 'Eligiendo Abogado del Diablo...',
+          subtitle: candidate.name,
+        });
+        step += 1;
+
+        if (step >= totalSteps) {
+          window.clearInterval(interval);
+          const winner = players[Math.floor(Math.random() * players.length)];
+          setIsSpinning(false);
+          vibrateShort([70, 40, 90]);
+          if (kind === 'starter') {
+            soundEngine.playRouletteWinner();
+            setHighlight({
+              kind: 'starter',
+              title: `🎙️ Arranca ${winner.name}`,
+              subtitle: 'Defendé tu pulgar sin vueltas.',
+            });
+          } else {
+            soundEngine.playDevilsAdvocate();
+            setHighlight({
+              kind: 'devil',
+              title: `😈 Abogado del Diablo: ${winner.name}`,
+              subtitle: '¡Todos votaron igual! Te toca defender la postura opuesta a muerte.',
+            });
+          }
+          setPreTimerWait(3);
+        }
+      }, 85);
+
+      timersRef.current.push(interval);
+    },
+    [clearRoundTimers, players, vibrateShort],
+  );
 
   const startThumbsCountdown = useCallback(() => {
     clearRoundTimers();
     setAutoDelaySeconds(null);
+    setPostThumbsWait(null);
+    setPreTimerWait(null);
     setHighlight(null);
     setCountdown(3);
     soundEngine.playCountdownTick(3);
@@ -140,12 +223,10 @@ export function GameScreen({
         setCountdown('GO');
         soundEngine.playThumbsGo();
         vibrateShort([90, 45, 120]);
+        setPostThumbsWait(5);
       }, 2340),
-      window.setTimeout(() => {
-        setCountdown(null);
-      }, 4740),
     );
-  }, [clearRoundTimers]);
+  }, [clearRoundTimers, vibrateShort]);
 
   // Temporizador automático de 7 segundos antes de disparar 3-2-1 ¡Pulgares!
   useEffect(() => {
@@ -163,6 +244,41 @@ export function GameScreen({
     return () => window.clearTimeout(timer);
   }, [autoDelaySeconds, isPaused, startThumbsCountdown]);
 
+  // Espera de 5 segundos tras ¡PULGARES YA! antes de sortear quién arranca
+  useEffect(() => {
+    if (postThumbsWait === null || isPaused) return;
+    if (postThumbsWait <= 0) {
+      setPostThumbsWait(null);
+      setCountdown(null);
+      runPlayerRoulette('starter');
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setPostThumbsWait((prev) => (prev !== null ? prev - 1 : null));
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [postThumbsWait, isPaused, runPlayerRoulette]);
+
+  // Espera de 3 segundos tras anunciar quién arranca antes de iniciar el cronómetro
+  useEffect(() => {
+    if (preTimerWait === null || isPaused) return;
+    if (preTimerWait <= 0) {
+      setPreTimerWait(null);
+      setTimerSeconds(preferredTimerDuration);
+      setTimerRunning(true);
+      soundEngine.playTap();
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setPreTimerWait((prev) => (prev !== null ? prev - 1 : null));
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [preTimerWait, isPaused, preferredTimerDuration]);
+
   // Debate timer interval
   useEffect(() => {
     if (!timerRunning) return;
@@ -178,74 +294,6 @@ export function GameScreen({
     }, 1000);
     return () => window.clearInterval(interval);
   }, [timerRunning]);
-
-  const runPlayerRoulette = (kind: 'starter' | 'devil') => {
-    clearRoundTimers();
-    setAutoDelaySeconds(null);
-    setCountdown(null);
-
-    if (players.length === 0) {
-      if (kind === 'starter') {
-        soundEngine.playRouletteWinner();
-        const fallback =
-          NO_PLAYER_FALLBACKS[Math.floor(Math.random() * NO_PLAYER_FALLBACKS.length)];
-        setHighlight({
-          kind: 'starter',
-          title: 'Sin nombres cargados',
-          subtitle: `${fallback} (Podés sumar jugadores desde ← Mazos).`,
-        });
-      } else {
-        soundEngine.playDevilsAdvocate();
-        setHighlight({
-          kind: 'devil',
-          title: '😈 ¡Abogado del Diablo!',
-          subtitle:
-            'El dueño del teléfono (o el de su derecha) tiene que defender la postura contraria aunque no piense así.',
-        });
-      }
-      return;
-    }
-
-    setIsSpinning(true);
-    let step = 0;
-    const totalSteps = 12;
-
-    const interval = window.setInterval(() => {
-      const candidate = players[step % players.length];
-      soundEngine.playRouletteTick(step);
-      vibrateShort(18);
-      setHighlight({
-        kind,
-        title: kind === 'starter' ? 'Sorteando quién arranca...' : 'Eligiendo Abogado del Diablo...',
-        subtitle: candidate.name,
-      });
-      step += 1;
-
-      if (step >= totalSteps) {
-        window.clearInterval(interval);
-        const winner = players[Math.floor(Math.random() * players.length)];
-        setIsSpinning(false);
-        vibrateShort([70, 40, 90]);
-        if (kind === 'starter') {
-          soundEngine.playRouletteWinner();
-          setHighlight({
-            kind: 'starter',
-            title: `🎙️ Arranca ${winner.name}`,
-            subtitle: 'Defendé tu pulgar sin vueltas.',
-          });
-        } else {
-          soundEngine.playDevilsAdvocate();
-          setHighlight({
-            kind: 'devil',
-            title: `😈 Abogado del Diablo: ${winner.name}`,
-            subtitle: '¡Todos votaron igual! Te toca defender la postura opuesta a muerte.',
-          });
-        }
-      }
-    }, 85);
-
-    timersRef.current.push(interval);
-  };
 
   const handleTouchStart = (e: TouchEvent) => {
     touchStartXRef.current = e.touches[0]?.clientX ?? null;
@@ -360,7 +408,9 @@ export function GameScreen({
                 👍 ¡PULGARES YA! 👎
               </div>
               <p className="text-xs sm:text-sm font-bold opacity-95">
-                Todos muestran la mano al mismo tiempo
+                {postThumbsWait !== null
+                  ? `Miren los pulgares • Quién arranca en ${postThumbsWait}s...`
+                  : 'Todos muestran la mano al mismo tiempo'}
               </p>
             </div>
           ) : (
@@ -388,6 +438,11 @@ export function GameScreen({
           <div className={`text-sm font-bold mt-0.5 ${isSpinning ? 'text-lg' : ''}`}>
             {highlight.subtitle}
           </div>
+          {!isSpinning && preTimerWait !== null && (
+            <div className="text-xs font-extrabold opacity-85 mt-1.5">
+              ⏱️ El cronómetro arranca en {preTimerWait}s...
+            </div>
+          )}
         </div>
       )}
 
@@ -431,8 +486,14 @@ export function GameScreen({
           </button>
         </div>
 
-        {/* Temporizador opcional compacto */}
-        <div className="bg-[#FFFDF9] border border-[#E5D7C3] rounded-2xl p-3">
+        {/* Cronómetro de debate */}
+        <div
+          className={`rounded-2xl p-3 border transition ${
+            timerRunning
+              ? 'bg-[#EEF5F0] border-2 border-[#5F8D6B] shadow-xs'
+              : 'bg-[#FFFDF9] border-[#E5D7C3]'
+          }`}
+        >
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -440,25 +501,31 @@ export function GameScreen({
                 soundEngine.playTap();
                 setTimerOpen((v) => !v);
               }}
-              className="text-xs font-extrabold text-[#5A5047] flex items-center gap-1.5"
+              className={`flex items-center gap-1.5 font-extrabold ${
+                timerRunning
+                  ? 'text-sm sm:text-base text-[#284730] font-black'
+                  : 'text-xs text-[#5A5047]'
+              }`}
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-4 h-4" />
               <span>Cronómetro de debate ({formattedTimer})</span>
             </button>
 
             <div className="flex items-center gap-1.5">
               {timerOpen &&
-                [60, 90, 120].map((sec) => (
+                ([60, 90, 120] as const).map((sec) => (
                   <button
                     key={sec}
                     type="button"
                     onClick={() => {
                       soundEngine.playTap();
+                      setPreTimerWait(null);
                       setTimerRunning(false);
+                      setPreferredTimerDuration(sec);
                       setTimerSeconds(sec);
                     }}
                     className={`px-2 py-1 rounded-lg text-[11px] font-extrabold ${
-                      timerSeconds === sec && !timerRunning
+                      preferredTimerDuration === sec && !timerRunning
                         ? 'bg-[#5F8D6B] text-white'
                         : 'bg-[#F2E6D3] text-[#4A4139]'
                     }`}
@@ -470,7 +537,8 @@ export function GameScreen({
                 type="button"
                 onClick={() => {
                   soundEngine.playTap();
-                  if (timerSeconds === 0) setTimerSeconds(90);
+                  setPreTimerWait(null);
+                  if (timerSeconds === 0) setTimerSeconds(preferredTimerDuration);
                   setTimerRunning((r) => !r);
                 }}
                 className={`px-3 py-1 rounded-lg text-xs font-black transition ${
