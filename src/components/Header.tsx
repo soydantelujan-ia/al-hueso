@@ -1,20 +1,24 @@
-import { Maximize2, Minimize2, RefreshCw, Volume2, VolumeX, WifiOff } from 'lucide-react';
+import { Maximize2, Minimize2, RefreshCw, Volume2, VolumeX, WifiOff, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { SyncState } from '../types/game';
 
 interface HeaderProps {
   activeCardCount: number;
   soundEnabled: boolean;
+  autoCountdownEnabled: boolean;
   syncState: SyncState;
   onToggleSound: () => void;
+  onToggleAutoCountdown: () => void;
   onOpenSync: () => void;
 }
 
 export function Header({
   activeCardCount,
   soundEnabled,
+  autoCountdownEnabled,
   syncState,
   onToggleSound,
+  onToggleAutoCountdown,
   onOpenSync,
 }: HeaderProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -63,8 +67,8 @@ export function Header({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="hidden xs:inline-flex items-center px-2.5 py-1.5 rounded-full bg-[#F2E6D3] border border-[#E2D3BE] text-xs font-extrabold text-[#4A4139]">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <span className="hidden md:inline-flex items-center px-2.5 py-1.5 rounded-full bg-[#F2E6D3] border border-[#E2D3BE] text-xs font-extrabold text-[#4A4139]">
             Mazo: {activeCardCount}
           </span>
 
@@ -73,7 +77,7 @@ export function Header({
             onClick={onOpenSync}
             title="Sincronizar mazos y actualizaciones"
             aria-label="Sincronizar mazos y actualizaciones"
-            className={`h-9 px-2.5 rounded-full border text-xs font-bold flex items-center gap-1.5 transition active:scale-95 ${
+            className={`h-8 sm:h-9 px-2 sm:px-2.5 rounded-full border text-xs font-bold flex items-center gap-1 transition active:scale-95 ${
               syncState.status === 'offline'
                 ? 'bg-[#F5EBD9] border-[#DECDB6] text-[#856A4B]'
                 : syncState.status === 'updated'
@@ -95,9 +99,29 @@ export function Header({
 
           <button
             type="button"
+            onClick={onToggleAutoCountdown}
+            aria-pressed={autoCountdownEnabled}
+            aria-label={
+              autoCountdownEnabled
+                ? 'Desactivar cuenta regresiva automática'
+                : 'Activar cuenta regresiva automática a los 7 segundos'
+            }
+            title="Modo automático: inicia 3-2-1 a los 7 segundos de cada pregunta"
+            className={`h-8 sm:h-9 px-2.5 sm:px-3 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition active:scale-95 shadow-xs ${
+              autoCountdownEnabled
+                ? 'bg-[#C98A2C] text-white hover:bg-[#B47820]'
+                : 'bg-[#FFFDF9] border border-[#DFD0BC] text-[#5B5046] hover:bg-[#F5EBD9]'
+            }`}
+          >
+            <Zap className={`w-3.5 h-3.5 ${autoCountdownEnabled ? 'fill-current' : ''}`} />
+            <span>Auto</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Silenciar sonido' : 'Activar sonido'}
-            className={`h-9 px-3 rounded-full text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95 shadow-xs ${
+            className={`h-8 sm:h-9 px-2.5 sm:px-3 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition active:scale-95 shadow-xs ${
               soundEnabled
                 ? 'bg-[#5F8D6B] text-white hover:bg-[#4F7A5B]'
                 : 'bg-[#E7DAC7] text-[#5B5046] hover:bg-[#DDD0BC]'
@@ -105,12 +129,12 @@ export function Header({
           >
             {soundEnabled ? (
               <>
-                <Volume2 className="w-4 h-4" />
+                <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>Sonido ON</span>
               </>
             ) : (
               <>
-                <VolumeX className="w-4 h-4" />
+                <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>Silencio</span>
               </>
             )}
@@ -122,7 +146,7 @@ export function Header({
               onClick={() => void toggleFullscreen()}
               aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
               title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
-              className="w-9 h-9 rounded-full bg-[#FFFDF9] border border-[#DFD0BC] hover:bg-[#F5EBD9] text-[#4A4139] flex items-center justify-center transition active:scale-95"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FFFDF9] border border-[#DFD0BC] hover:bg-[#F5EBD9] text-[#4A4139] flex items-center justify-center transition active:scale-95"
             >
               {isFullscreen ? (
                 <Minimize2 className="w-4 h-4" />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type TouchEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,6 +9,7 @@ import {
   Plus,
   Shuffle,
   Timer,
+  Zap,
 } from 'lucide-react';
 import { DECK_COLORS } from '../config/theme';
 import { soundEngine } from '../services/soundEngine';
@@ -19,6 +20,9 @@ interface GameScreenProps {
   currentDeck: Deck | undefined;
   currentIndex: number;
   totalCards: number;
+  roundNonce: number;
+  autoCountdownEnabled: boolean;
+  isPaused: boolean;
   players: Player[];
   onBackToSetup: () => void;
   onShuffle: () => void;
@@ -48,6 +52,9 @@ export function GameScreen({
   currentDeck,
   currentIndex,
   totalCards,
+  roundNonce,
+  autoCountdownEnabled,
+  isPaused,
   players,
   onBackToSetup,
   onShuffle,
@@ -57,6 +64,7 @@ export function GameScreen({
   onAddPoint,
 }: GameScreenProps) {
   const [countdown, setCountdown] = useState<CountdownPhase>(null);
+  const [autoDelaySeconds, setAutoDelaySeconds] = useState<number | null>(null);
   const [highlight, setHighlight] = useState<RoundHighlight | null>(null);
   const [isSpinning, setIsSpinning] = useState(false);
 
@@ -68,17 +76,17 @@ export function GameScreen({
   const timersRef = useRef<number[]>([]);
   const touchStartXRef = useRef<number | null>(null);
 
-  const clearRoundTimers = () => {
+  const clearRoundTimers = useCallback(() => {
     for (const id of timersRef.current) {
       window.clearTimeout(id);
       window.clearInterval(id);
     }
     timersRef.current = [];
-  };
+  }, []);
 
   useEffect(() => {
     return () => clearRoundTimers();
-  }, []);
+  }, [clearRoundTimers]);
 
   // Reset transient round states when card changes
   useEffect(() => {
@@ -88,26 +96,20 @@ export function GameScreen({
     setIsSpinning(false);
     setTimerRunning(false);
     setTimerSeconds(90);
-  }, [currentCard?.id]);
+  }, [currentCard?.id, roundNonce, clearRoundTimers]);
 
-  // Debate timer interval
+  // Reinicia la espera de 7s al cambiar de carta/ronda si Auto está activo
   useEffect(() => {
-    if (!timerRunning) return;
-    const interval = window.setInterval(() => {
-      setTimerSeconds((prev) => {
-        if (prev <= 1) {
-          setTimerRunning(false);
-          soundEngine.playTimerDone();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [timerRunning]);
+    if (!autoCountdownEnabled || !currentCard) {
+      setAutoDelaySeconds(null);
+      return;
+    }
+    setAutoDelaySeconds(7);
+  }, [autoCountdownEnabled, currentCard?.id, roundNonce]);
 
-  const startThumbsCountdown = () => {
+  const startThumbsCountdown = useCallback(() => {
     clearRoundTimers();
+    setAutoDelaySeconds(null);
     setHighlight(null);
     setCountdown(3);
     soundEngine.playCountdownTick(3);
@@ -129,10 +131,43 @@ export function GameScreen({
         setCountdown(null);
       }, 4800),
     );
-  };
+  }, [clearRoundTimers]);
+
+  // Temporizador automático de 7 segundos antes de disparar 3-2-1 ¡Pulgares!
+  useEffect(() => {
+    if (autoDelaySeconds === null || isPaused) return;
+    if (autoDelaySeconds <= 0) {
+      setAutoDelaySeconds(null);
+      startThumbsCountdown();
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setAutoDelaySeconds((prev) => (prev !== null ? prev - 1 : null));
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [autoDelaySeconds, isPaused, startThumbsCountdown]);
+
+  // Debate timer interval
+  useEffect(() => {
+    if (!timerRunning) return;
+    const interval = window.setInterval(() => {
+      setTimerSeconds((prev) => {
+        if (prev <= 1) {
+          setTimerRunning(false);
+          soundEngine.playTimerDone();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [timerRunning]);
 
   const runPlayerRoulette = (kind: 'starter' | 'devil') => {
     clearRoundTimers();
+    setAutoDelaySeconds(null);
     setCountdown(null);
 
     if (players.length === 0) {
@@ -347,8 +382,17 @@ export function GameScreen({
           onClick={startThumbsCountdown}
           className="w-full py-3.5 px-4 rounded-2xl bg-[#5F8D6B] hover:bg-[#4F7B5B] active:scale-[0.99] text-white font-black text-sm sm:text-base shadow-sm flex items-center justify-center gap-2 transition"
         >
-          <Timer className="w-5 h-5" />
-          <span>Cuenta regresiva (3-2-1 ¡Pulgares!)</span>
+          {autoDelaySeconds !== null ? (
+            <>
+              <Zap className="w-5 h-5 fill-current text-[#FDE68A]" />
+              <span>Auto: 3-2-1 en {autoDelaySeconds}s (tocar para ya)</span>
+            </>
+          ) : (
+            <>
+              <Timer className="w-5 h-5" />
+              <span>Cuenta regresiva (3-2-1 ¡Pulgares!)</span>
+            </>
+          )}
         </button>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

@@ -21,8 +21,10 @@ export function App() {
       <Header
         activeCardCount={store.activePoolCards.length}
         soundEnabled={store.soundEnabled}
+        autoCountdownEnabled={store.autoCountdownEnabled}
         syncState={store.syncState}
         onToggleSound={store.toggleSound}
+        onToggleAutoCountdown={store.toggleAutoCountdown}
         onOpenSync={() => setSyncOpen(true)}
       />
 
@@ -70,6 +72,9 @@ export function App() {
           }
           currentIndex={store.currentIndex}
           totalCards={store.sessionCards.length}
+          roundNonce={store.roundNonce}
+          autoCountdownEnabled={store.autoCountdownEnabled}
+          isPaused={Boolean(editingCard) || syncOpen}
           players={store.players}
           onBackToSetup={store.backToSetup}
           onShuffle={store.shuffleSession}

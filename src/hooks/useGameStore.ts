@@ -48,6 +48,7 @@ export function useGameStore() {
   const [screen, setScreen] = useState<'setup' | 'game'>('setup');
   const [sessionCardIds, setSessionCardIds] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [roundNonce, setRoundNonce] = useState(0);
   const [notice, setNotice] = useState<GameNotice | null>(null);
   const [lastSyncDiff, setLastSyncDiff] = useState<SyncDiff | null>(null);
 
@@ -161,6 +162,7 @@ export function useGameStore() {
     const shuffled = shuffleArray(activePoolCards).map((c) => c.id);
     setSessionCardIds(shuffled);
     setCurrentIndex(0);
+    setRoundNonce((n) => n + 1);
     setScreen('game');
   }, [activePoolCards, showNotice]);
 
@@ -175,6 +177,7 @@ export function useGameStore() {
     const shuffled = shuffleArray(activePoolCards).map((c) => c.id);
     setSessionCardIds(shuffled);
     setCurrentIndex(0);
+    setRoundNonce((n) => n + 1);
     showNotice('Mazo mezclado de nuevo.', 'info');
   }, [activePoolCards, showNotice]);
 
@@ -182,12 +185,14 @@ export function useGameStore() {
     if (sessionCards.length === 0) return;
     soundEngine.playCardFlip();
     setCurrentIndex((idx) => (idx + 1) % sessionCards.length);
+    setRoundNonce((n) => n + 1);
   }, [sessionCards.length]);
 
   const prevCard = useCallback(() => {
     if (sessionCards.length === 0) return;
     soundEngine.playCardFlip();
     setCurrentIndex((idx) => (idx - 1 + sessionCards.length) % sessionCards.length);
+    setRoundNonce((n) => n + 1);
   }, [sessionCards.length]);
 
   const toggleSound = useCallback(() => {
@@ -198,6 +203,20 @@ export function useGameStore() {
       return { ...prev, soundEnabled: next };
     });
   }, []);
+
+  const toggleAutoCountdown = useCallback(() => {
+    soundEngine.playTap();
+    setPersisted((prev) => {
+      const next = !prev.autoCountdownEnabled;
+      showNotice(
+        next
+          ? 'Modo Auto activado: 3-2-1 automático a los 7s.'
+          : 'Modo Auto desactivado.',
+        next ? 'success' : 'info',
+      );
+      return { ...prev, autoCountdownEnabled: next };
+    });
+  }, [showNotice]);
 
   const addCustomDeck = useCallback(
     (name: string, icon: string, color: DeckColor) => {
@@ -447,9 +466,11 @@ export function useGameStore() {
     sessionCards,
     currentCard,
     currentIndex,
+    roundNonce,
     decksById,
     players: persisted.players,
     soundEnabled: persisted.soundEnabled,
+    autoCountdownEnabled: persisted.autoCountdownEnabled,
     syncState,
     lastSyncDiff,
     customizationCount,
@@ -461,6 +482,7 @@ export function useGameStore() {
     nextCard,
     prevCard,
     toggleSound,
+    toggleAutoCountdown,
     addCustomDeck,
     addCustomCard,
     editCard,

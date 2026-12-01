@@ -64,6 +64,7 @@ export interface PersistedAppState {
   cardOverrides: Record<string, CardOverride>;
   players: Player[];
   soundEnabled: boolean;
+  autoCountdownEnabled: boolean;
   syncMeta: {
     lastSyncAt: string | null;
     lastCheckedAt: string | null;

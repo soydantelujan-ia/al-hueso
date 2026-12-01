@@ -32,6 +32,7 @@
 - [x] Implementar hook de estado principal (`src/hooks/useGameStore.ts`)
 - [x] Implementar Pantalla de Configuración (mazos toggleables, `+ Nueva categoría`, jugadores, agregar/restaurar cartas)
 - [x] Implementar Pantalla de Juego (cartas con swipe, `✏️ Editar pregunta`, cuenta regresiva `3-2-1 ¡Pulgares!`, `Quién arranca`, `Abogado del Diablo`, temporizador opcional, puntaje `+1`)
+- [x] Agregar botón **Auto** en la barra superior junto a `Sonido ON` para iniciar automáticamente la cuenta regresiva `3-2-1` después de 7 segundos cada vez que se pasa de pregunta
 - [x] Implementar modales accesibles con `<dialog>` nativo (`ModalDialog`, `NewCategoryModal`, `EditCardModal`, `SyncModal`, `ConfirmRestoreModal`)
 - [x] Generar iconos SVG/PNG, configurar PWA (`manifest.webmanifest`, `sw.js`) y `vercel.json` (CORS en `/decks/*` + SPA fallback)
 - [x] Escribir y ejecutar tests unitarios (`src/__tests__/decksAndSync.test.ts` — 4/4 OK), `npm run build` y verificación de preview

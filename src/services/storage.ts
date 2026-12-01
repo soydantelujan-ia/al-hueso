@@ -16,6 +16,7 @@ export function createDefaultPersistedState(): PersistedAppState {
     cardOverrides: {},
     players: [],
     soundEnabled: true,
+    autoCountdownEnabled: false,
     syncMeta: {
       lastSyncAt: null,
       lastCheckedAt: null,
@@ -48,6 +49,8 @@ function sanitizePersistedState(raw: unknown): PersistedAppState {
       data.cardOverrides && typeof data.cardOverrides === 'object' ? data.cardOverrides : {},
     players: Array.isArray(data.players) ? data.players : [],
     soundEnabled: typeof data.soundEnabled === 'boolean' ? data.soundEnabled : true,
+    autoCountdownEnabled:
+      typeof data.autoCountdownEnabled === 'boolean' ? data.autoCountdownEnabled : false,
     syncMeta: {
       lastSyncAt:
         typeof data.syncMeta?.lastSyncAt === 'string' ? data.syncMeta.lastSyncAt : null,
