@@ -10,10 +10,10 @@ import {
 import type { DeckManifest } from '../types/game';
 
 describe('Deck Manifest & Sync Engine', () => {
-  it('bundles all 9 official decks and exactly 214 unique cards', () => {
+  it('bundles all 10 official decks and exactly 246 unique cards', () => {
     const manifest = bundledManifest as DeckManifest;
-    expect(manifest.decks).toHaveLength(9);
-    expect(manifest.cards).toHaveLength(214);
+    expect(manifest.decks).toHaveLength(10);
+    expect(manifest.cards).toHaveLength(246);
 
     const counts = manifest.cards.reduce<Record<string, number>>((acc, c) => {
       acc[c.deckId] = (acc[c.deckId] ?? 0) + 1;
@@ -30,10 +30,11 @@ describe('Deck Manifest & Sync Engine', () => {
       'era-digital': 16,
       'familia-y-adultez': 16,
       'dilemas-morales': 16,
+      'caos-puro': 32,
     });
 
     const uniqueIds = new Set(manifest.cards.map((c) => c.id));
-    expect(uniqueIds.size).toBe(214);
+    expect(uniqueIds.size).toBe(246);
   });
 
   it('keeps public/decks/manifest.json synchronized with src/data/bundledManifest.json', () => {
@@ -43,7 +44,7 @@ describe('Deck Manifest & Sync Engine', () => {
 
     expect(validated).not.toBeNull();
     expect(validated?.contentHash).toBe((bundledManifest as DeckManifest).contentHash);
-    expect(validated?.cards).toHaveLength(214);
+    expect(validated?.cards).toHaveLength(246);
   });
 
   it('preserves user custom decks, custom cards, and inline edits across remote sync updates', () => {

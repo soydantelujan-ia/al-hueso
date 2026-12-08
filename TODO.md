@@ -1,7 +1,7 @@
 # TODO.md — Lista Viva de Tareas y Roadmap
 
 > **Regla:** Este archivo está interconectado con [`AGENTS.md`](AGENTS.md). Toda nueva tarea, decisión o plan se agrega aquí, y se marca `[x]` apenas se completa.
-> **Última actualización:** 2026-12-01
+> **Última actualización:** 2026-12-07
 
 ---
 
@@ -68,3 +68,4 @@
 - [ ] Exportar/importar mazos personalizados entre amigos (JSON o QR/enlace)
 - [ ] Nuevas expansiones temáticas subidas en `data/decks/` para sincronización automática
 - [ ] Firma con keystore propio (`assembleRelease`) para publicación en Play Store si se desea más adelante
+- [x] Sumar expansión temática **Caos Puro** (`data/decks/10-caos-puro.json`, 32 cartas inéditas -> 10 mazos y 246 cartas totales, v1.2.0) y sincronizar en GitHub + Vercel + `/api/decks`

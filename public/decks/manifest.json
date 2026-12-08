@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.1.0",
-  "updatedAt": "2026-12-01T19:24:00Z",
-  "releaseNotes": "5 categorías nuevas (+80 preguntas inéditas): Laburo y Plata, Culturas y Viajes, Era Digital e IA, Familia y Vida Adulta y Dilemas Morales (214 cartas totales).",
-  "contentHash": "bd92768513c0",
+  "contentVersion": "1.2.0",
+  "updatedAt": "2026-12-08T01:40:00Z",
+  "releaseNotes": "Nuevo mazo oficial: Caos Puro (32 cartas inéditas, 10 mazos y 246 cartas totales).",
+  "contentHash": "9ec424b0fec0",
   "decks": [
     {
       "id": "clasico",
@@ -76,6 +76,14 @@
       "icon": "⚖️",
       "color": "sage",
       "order": 9
+    },
+    {
+      "id": "caos-puro",
+      "name": "Caos Puro",
+      "description": "Hipotéticos delirantes, crímenes gastronómicos y teorías absurdas para defender a muerte.",
+      "icon": "🌪️",
+      "color": "coral",
+      "order": 10
     }
   ],
   "cards": [
@@ -1148,6 +1156,166 @@
       "id": "dilemas-16",
       "deckId": "dilemas-morales",
       "text": "Si existiera la opción real de saber la fecha exacta en que vas a morir, elegirías no saberla nunca."
+    },
+    {
+      "id": "caos-puro-01",
+      "deckId": "caos-puro",
+      "text": "La pizza fría del día siguiente es objetivamente superior a la pizza recién salida del horno."
+    },
+    {
+      "id": "caos-puro-02",
+      "deckId": "caos-puro",
+      "text": "El ananá en la pizza no es un crimen gastronómico; el verdadero crimen es criticarla sin haberla probado bien hecha."
+    },
+    {
+      "id": "caos-puro-03",
+      "deckId": "caos-puro",
+      "text": "Si las mascotas pudieran hablar de golpe, la sociedad colapsaría en menos de una semana por pura vergüenza ajena."
+    },
+    {
+      "id": "caos-puro-04",
+      "deckId": "caos-puro",
+      "text": "Vivir en un invierno suave permanente es mil veces mejor que vivir en un verano eterno."
+    },
+    {
+      "id": "caos-puro-05",
+      "deckId": "caos-puro",
+      "text": "El agua sin gas es la bebida más aburrida del planeta y solo la tomamos por supervivencia."
+    },
+    {
+      "id": "caos-puro-06",
+      "deckId": "caos-puro",
+      "text": "Comer helado en pleno invierno se disfruta el doble que en enero."
+    },
+    {
+      "id": "caos-puro-07",
+      "deckId": "caos-puro",
+      "text": "Si existiera la teletransportación instantánea, viajar perdería toda la gracia y el mundo se volvería aburridísimo."
+    },
+    {
+      "id": "caos-puro-08",
+      "deckId": "caos-puro",
+      "text": "El desayuno dulce está completamente sobrevalorado; arrancar el día con comida salada es muy superior."
+    },
+    {
+      "id": "caos-puro-09",
+      "deckId": "caos-puro",
+      "text": "Una siesta de más de 40 minutos te despierta en otra dimensión temporal donde ya no sabés ni qué año es."
+    },
+    {
+      "id": "caos-puro-10",
+      "deckId": "caos-puro",
+      "text": "La gente que no se lava bien las piernas en la ducha confiando en que \"cae el jabón\" vive en la ilegalidad."
+    },
+    {
+      "id": "caos-puro-11",
+      "deckId": "caos-puro",
+      "text": "Si pudieras descargar todo el conocimiento humano en tu cerebro en un segundo, la vida perdería sentido en un mes."
+    },
+    {
+      "id": "caos-puro-12",
+      "deckId": "caos-puro",
+      "text": "Mojar las papas fritas en helado o en milkshake es una genialidad culinaria incomprendida."
+    },
+    {
+      "id": "caos-puro-13",
+      "deckId": "caos-puro",
+      "text": "Si cada mentira que dijeras te tiñera la piel de un color flúor distinto, la humanidad sería mucho más feliz y honesta."
+    },
+    {
+      "id": "caos-puro-14",
+      "deckId": "caos-puro",
+      "text": "Las empanadas con pasas de uva y aceitunas con carozo son trampas diseñadas por gente que odia a sus invitados."
+    },
+    {
+      "id": "caos-puro-15",
+      "deckId": "caos-puro",
+      "text": "Andar en patas o en medias por toda la casa es un derecho humano, aunque el piso esté helado."
+    },
+    {
+      "id": "caos-puro-16",
+      "deckId": "caos-puro",
+      "text": "El cine con pochoclos y gente masticando fuerte al lado arruina la experiencia; ver películas en casa es superior."
+    },
+    {
+      "id": "caos-puro-17",
+      "deckId": "caos-puro",
+      "text": "Si los mosquitos desaparecieran por completo mañana, el ecosistema se las arreglaría igual y seríamos el doble de felices."
+    },
+    {
+      "id": "caos-puro-18",
+      "deckId": "caos-puro",
+      "text": "Cenar comida de desayuno (café con leche y tostadas) a las 10 de la noche es una de las mejores decisiones de la vida adulta."
+    },
+    {
+      "id": "caos-puro-19",
+      "deckId": "caos-puro",
+      "text": "Los pájaros no existen para relajarnos: las palomas de ciudad tienen una agenda secreta y nos están midiendo."
+    },
+    {
+      "id": "caos-puro-20",
+      "deckId": "caos-puro",
+      "text": "Si tuvieras que elegir entre perder para siempre el gusto por lo dulce o por lo salado, renunciar a lo dulce es la única opción lógica."
+    },
+    {
+      "id": "caos-puro-21",
+      "deckId": "caos-puro",
+      "text": "Dormir con medias puestas en invierno es de psicópata funcional."
+    },
+    {
+      "id": "caos-puro-22",
+      "deckId": "caos-puro",
+      "text": "Las facturas de crema pastelera existen solo para que alguien se sacrifique en la oficina y no queden en la caja."
+    },
+    {
+      "id": "caos-puro-23",
+      "deckId": "caos-puro",
+      "text": "Si un extraterrestre bajara hoy y viera cómo sacamos fotos a la comida antes de comer, decidiría no hacer contacto."
+    },
+    {
+      "id": "caos-puro-24",
+      "deckId": "caos-puro",
+      "text": "El cereal va primero y la leche después; hacerlo al revés tendría que ser motivo de arresto."
+    },
+    {
+      "id": "caos-puro-25",
+      "deckId": "caos-puro",
+      "text": "En una pelea justa sin armas contra un ganso enojado, la mayoría de los adultos perdería por pánico."
+    },
+    {
+      "id": "caos-puro-26",
+      "deckId": "caos-puro",
+      "text": "La menta granizada no tiene sabor a menta: tiene sabor a pasta dental fría con pedacitos de chocolate."
+    },
+    {
+      "id": "caos-puro-27",
+      "deckId": "caos-puro",
+      "text": "Si pudiéramos pausar el tiempo solo para dormir 8 horas extra al día, el 90% de los problemas humanos desaparecería."
+    },
+    {
+      "id": "caos-puro-28",
+      "deckId": "caos-puro",
+      "text": "El dulce de leche en cucharada directa del pote rinde muchísimo más que en cualquier postre elaborado."
+    },
+    {
+      "id": "caos-puro-29",
+      "deckId": "caos-puro",
+      "text": "La gente que aplaude cuando aterriza el avión también le agradece al cajero automático."
+    },
+    {
+      "id": "caos-puro-30",
+      "deckId": "caos-puro",
+      "text": "Si tu yo de hace 10 años te viera hoy un domingo a las 4 de la tarde, no entendería absolutamente nada de tu vida."
+    },
+    {
+      "id": "caos-puro-31",
+      "deckId": "caos-puro",
+      "text": "El mate lavado sigue siendo mejor que tomar té común."
+    },
+    {
+      "id": "caos-puro-32",
+      "deckId": "caos-puro",
+      "text": "Si existiera un botón para saber exactamente qué piensa cada persona de vos en tiempo real, apretarlo sería el peor error de tu vida."
     }
   ]
 }

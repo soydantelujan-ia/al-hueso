@@ -30,7 +30,7 @@ describe('Admin Manifest Store (Vercel Blob Bulk Operations)', () => {
     expect(result.addedCount).toBe(1100);
     expect(result.skippedDuplicates).toBe(2);
     expect(result.manifest.cards).toHaveLength(base.cards.length + 1100);
-    expect(result.manifest.contentVersion).toBe('1.1.1');
+    expect(result.manifest.contentVersion).toBe('1.2.1');
     expect(result.manifest.contentHash).not.toBe(base.contentHash);
 
     const uniqueIds = new Set(result.manifest.cards.map((c: { id: string }) => c.id));
